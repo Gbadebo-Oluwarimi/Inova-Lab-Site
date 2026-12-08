@@ -42,6 +42,8 @@ const navigation = [
   { name: "Contact Us", href: "/contact" },
 ];
 
+const staffLisUrl = "https://lis.inovadiagnosticsng.com/";
+
 // ==========================================
 // MEGA MENU DATA
 // ==========================================
@@ -572,6 +574,15 @@ export function SiteHeader() {
           })}
         </nav>
 
+        <a
+          href={staffLisUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden whitespace-nowrap rounded-full border border-white/35 px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:inline-flex xl:px-4 xl:text-[13px]"
+        >
+          Staff LIS <ArrowUpRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+
         {/* APPOINTMENT BUTTON */}
         <div className="hidden lg:block">
           <AppointmentButton compact />
@@ -713,6 +724,16 @@ export function SiteHeader() {
               </div>
             ) : (
               <nav aria-label="Mobile menu sections" className="flex flex-1 flex-col justify-center">
+                <a
+                  href={staffLisUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenus}
+                  className="group flex min-h-[60px] w-full items-center justify-between border-b border-[#e4eaf2] px-3 text-left text-[18px] font-semibold text-[#14264a] transition-colors hover:bg-white hover:text-[#31518e]"
+                >
+                  Staff LIS portal
+                  <ArrowUpRight className="h-4 w-4 text-[#667085]" aria-hidden="true" />
+                </a>
                 {navigation.map((item) => (
                   <button
                     key={item.name}
