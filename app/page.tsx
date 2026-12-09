@@ -1,4 +1,3 @@
-import { SiteHeader } from "@/components/site-header";
 import { HomeHero } from "@/components/home-hero";
 import { BusinessSolutions } from "@/components/business-solutions";
 import { InsuranceLogoCarousel } from "@/components/insurance-logo-carousel";
@@ -40,8 +39,6 @@ export default function Home() {
           </span>
         </div>
       </div>
-
-      <SiteHeader />
 
       <main>
         <HomeHero />

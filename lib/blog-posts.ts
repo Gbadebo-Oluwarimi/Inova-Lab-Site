@@ -1,41 +1,61 @@
+
 export const blogPosts = [
-  {
-    slug: "inside-the-laboratory",
-    category: "LABORATORY INSIGHTS",
-    title: "Inside a modern diagnostic laboratory",
-    excerpt:
-      "A look at the people, processes, and specialist equipment behind laboratory testing.",
-    image: "/images/medical-team.avif",
-    imageAlt: "Healthcare team working together in a clinical setting",
-    paragraphs: [
-      "A diagnostic laboratory brings together trained professionals, specialist equipment, and careful processes to examine samples and prepare clear reports for care teams.",
-      "Every test has its own requirements. If you have questions about a requested investigation or what to expect during your visit, the Inova team can help guide you.",
-    ],
-  },
-  {
-    slug: "understanding-diagnostic-services",
-    category: "HEALTH EDUCATION",
-    title: "Understanding diagnostic services",
-    excerpt:
-      "Learn how diagnostic services can provide useful information for conversations with your care team.",
-    image: "/images/gallery-cardio.avif",
-    imageAlt: "Medical specialist reviewing diagnostic information",
-    paragraphs: [
-      "Diagnostic services cover a range of investigations that help clinicians gather information about a patient's health. The appropriate service depends on the clinical question and the advice of a qualified health professional.",
-      "At Inova, our team is available to explain the services we provide and help patients find the right next step for their appointment.",
-    ],
-  },
-  {
-    slug: "your-visit-at-inova",
-    category: "PATIENT EXPERIENCE",
-    title: "What to expect during your visit",
-    excerpt:
-      "A welcoming team and clear information can make a diagnostic appointment feel more straightforward.",
-    image: "/images/gallery-consultation.avif",
-    imageAlt: "Doctor speaking with a patient during a consultation",
-    paragraphs: [
-      "When you arrive at Inova, our team can help direct you to the service you need and answer practical questions about your visit.",
-      "Preparation requirements differ between investigations. Please check the instructions you received or contact our team before your appointment if you need clarification.",
-    ],
-  },
+ 
+{
+  slug: "building-scalable-growth-strategies",
+  category: "Business Strategy",
+  title: "Building Scalable Growth Strategies For Business",
+  excerpt:
+    "Sustainable business growth doesn't happen by chance. It requires intentional planning, efficient systems, and a long-term vision. Companies that scale successfully focus on building strong operational foundations and repeatable processes that support expansion without increasing complexity.",
+
+  image: "/images/blog/business-growth.webp",
+  imageAlt: "Business professional working in a modern office",
+
+  author: "Alex Morgan",
+  date: "24 Aug 2026",
+  readTime: "5 min read",
+
+  tags: [
+    "Scalable Growth",
+    "Leadership",
+    "Revenue Growth",
+    "Operations",
+    "Performance Management",
+  ],
+
+  sections: [
+    {
+      heading: "Scalable Growth Fundamentals",
+    },
+    {
+      heading: "Establish Clear Growth Systems",
+      content:
+        "Growth requires more than increased effort — it requires structure and scalability.",
+      bullets: [
+        "Document and standardize operational workflows",
+        "Automate repetitive and manual tasks",
+        "Implement scalable software and digital tools",
+        "Define measurable KPIs across departments",
+        "Create structured onboarding and internal training systems",
+      ],
+    },
+    {
+      heading: "Avoid Growth Without Strategy",
+      content:
+        "Expanding without a clear roadmap can create instability and inefficiencies. Strategic growth ensures stability while scaling.",
+      bullets: [
+        "Set realistic, data-driven growth targets",
+        "Monitor financial performance regularly",
+        "Strengthen cash flow management",
+        "Align leadership on long-term objectives",
+        "Review and refine strategy quarterly",
+      ],
+    },
+  ],
+
+  paragraphs: [
+    "Building a sustainable business requires a clear understanding of operational capacity, financial resources and long-term objectives.",
+  ],
+}
+
 ];

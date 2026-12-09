@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   generateOrganizationJsonLd,
   generateWebsiteJsonLd,
 } from "@/lib/seo/structured-data";
 import { createDefaultMetadata } from "@/lib/seo/metadata";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { AppointmentExperience } from "@/components/appointment-experience";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteChrome } from "@/components/site-chrome";
 import "./globals.css";
 
 const gellix = localFont({
@@ -30,11 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className={gellix.className}>
         <JsonLd data={generateOrganizationJsonLd()} />
         <JsonLd data={generateWebsiteJsonLd()} />
-        <SmoothScroll>
-          {children}
-          <SiteFooter />
-          <AppointmentExperience />
-        </SmoothScroll>
+        <Suspense fallback={children}>
+          <SiteChrome>{children}</SiteChrome>
+        </Suspense>
       </body>
     </html>
   );

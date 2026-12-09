@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowDownUp,
   ArrowLeft,
@@ -518,6 +519,8 @@ function MegaDropdown({
 // ==========================================
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileActiveMenu, setMobileActiveMenu] = useState<string | null>(
@@ -535,7 +538,11 @@ export function SiteHeader() {
 
   return (
     <header
-      className="absolute inset-x-0 top-10 z-50"
+      className={`inset-x-0 z-50 ${
+        isHomePage
+          ? "absolute top-10"
+          : "relative top-0 bg-[#07152e] shadow-[0_8px_24px_rgba(7,21,46,0.12)]"
+      }`}
       onMouseLeave={() => setActiveMenu(null)}
     >
       {/* HEADER CONTENT */}

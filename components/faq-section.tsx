@@ -13,6 +13,7 @@ import {
   Timer,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 
 type FaqCategory = "General FAQs" | "Appointments & tests" | "Results & billing";
 
@@ -176,7 +177,7 @@ export function FaqSection() {
           Frequently Asked Questions
         </h2>
         <p className="mt-2 text-[12px] text-[#737780]">
-          Can’t find what you’re looking for? <a className="underline underline-offset-2" href="/contact">Contact our team.</a>
+          Can’t find what you’re looking for? <Link className="underline underline-offset-2" href="/contact">Contact our team.</Link>
         </p>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

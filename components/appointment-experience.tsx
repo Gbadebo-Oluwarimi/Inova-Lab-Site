@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, MessageCircle, X } from "lucide-react";
 import { AppointmentWizard } from "./appointment-wizard";
 import appointmentImage from "../inova-comps/family-consultation.png";
@@ -77,10 +78,10 @@ export function AppointmentExperience() {
         <div className="relative grid min-h-[min(620px,calc(100dvh-16px))] md:grid-cols-[0.94fr_1.06fr]">
           <div className="relative order-2 flex min-w-0 flex-col px-5 pb-5 pt-6 sm:px-9 sm:pb-7 sm:pt-8 md:order-1 md:px-10 md:py-9 lg:px-12">
             <div className="mb-8 flex items-center justify-between pr-11 md:mb-10">
-              <a href="/" aria-label="Inova Labs home" className="flex items-center gap-2 text-[12px] font-semibold tracking-[-0.02em] text-[#101827]">
+              <Link href="/" aria-label="Inova Labs home" className="flex items-center gap-2 text-[12px] font-semibold tracking-[-0.02em] text-[#101827]">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#14274e] text-[7px] font-bold text-[#14274e]">I</span>
                 INOVA LABS
-              </a>
+              </Link>
               <span className="flex items-center gap-1.5 text-[10px] font-medium text-[#505967] sm:text-[11px]">
                 Appointment <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
