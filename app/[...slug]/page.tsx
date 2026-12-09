@@ -58,15 +58,211 @@ export default async function InformationPage({ params }: PageProps<"/[...slug]"
       )
     : [];
   const serviceSteps = path === "appointment" ? ["Tell us which test or service you need", "Our team confirms availability and preparation", "Visit Inova for your appointment"] : ["Confirm the right test with your clinician", "Follow the sample preparation guidance", "Review released results with your care team"];
-  return <main className="relative min-h-screen bg-[#f7f9f8] text-[#10233d]">
-    <section className="bg-[#edf4f1] px-5 py-9 sm:px-8 lg:px-12 lg:py-12"><div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.05fr_.95fr]"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#16836e]">Inova Diagnostics <span className="px-1 text-[#94a8a2]">/</span> {page.title}</p><h1 className="mt-4 max-w-3xl text-4xl font-semibold capitalize leading-[1.08] tracking-tight text-[#152b36] sm:text-5xl">{page.title}</h1><p className="mt-4 max-w-2xl text-base leading-7 text-[#596b6a]">{page.intro}</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/appointment" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#152b36] px-5 text-sm font-semibold text-white transition hover:bg-[#24434b]">Make an enquiry <ArrowRight className="h-4 w-4"/></Link><Link href="/checklab" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#c7d7d0] bg-white px-5 text-sm font-semibold text-[#176f5e] transition hover:bg-[#f5faf7]">Patient portal</Link></div></div><div className="relative min-h-[260px] overflow-hidden rounded-lg sm:min-h-[330px]"><Image src="/images/medical-team.avif" alt="Inova medical professionals supporting patient care" fill priority sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover"/><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#142c2b]/75 to-transparent px-5 pb-5 pt-14"><p className="text-sm font-semibold text-white">Clear guidance. Dependable diagnostics.</p></div></div></div></section>
-    {isDirectory ? <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16"><div className="mb-7 max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#16836e]">Browse Inova</p><h2 className="mt-2 text-2xl font-semibold text-[#152b36]">{path === "services" ? "Find the service you need" : path === "departments" ? "Explore our laboratory departments" : "Get to know Inova"}</h2><p className="mt-3 text-sm leading-6 text-[#667085]">Choose an area to learn more about the work our team does and how to get started.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{directoryItems.map(([key, item]) => <Link key={key} href={`/${key}`} className="group rounded-xl border border-[#e0e7e3] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#9bc7b4] hover:shadow-md"><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#edf6f1] text-[#176f5e]"><FlaskConical className="h-5 w-5"/></span><h3 className="mt-4 text-base font-semibold text-[#172d36] group-hover:text-[#176f5e]">{item.title}</h3><p className="mt-2 line-clamp-3 text-xs leading-5 text-[#667085]">{item.intro}</p><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#176f5e]">Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"/></span></Link>)}</div>{anchors && <div className="mt-12 grid gap-5 sm:grid-cols-2"><article id="mission" className="scroll-mt-32 rounded-xl border border-[#e0e7ef] bg-white p-6"><h3 className="text-lg font-semibold">Our mission</h3><p className="mt-2 text-sm leading-6 text-[#667085]">To provide dependable diagnostic services that help patients and clinicians make informed healthcare decisions.</p></article><article id="vision" className="scroll-mt-32 rounded-xl border border-[#e0e7ef] bg-white p-6"><h3 className="text-lg font-semibold">Our vision</h3><p className="mt-2 text-sm leading-6 text-[#667085]">To make quality laboratory diagnostics accessible, trusted and centred on the people we serve.</p></article></div>}</section> : <section className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.4fr_.8fr] lg:px-12 lg:py-16"><div><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#16836e]">{path.startsWith("services/") ? "Service overview" : path.startsWith("departments/") ? "Specialist department" : path.startsWith("blog/category/") ? "Explore articles" : path.startsWith("about/") ? "About Inova" : path === "appointment" ? "Plan your visit" : "Patient information"}</p><h2 className="mt-2 text-2xl font-semibold">{path.startsWith("blog/category/") ? "Topics in this collection" : path === "appointment" ? "What happens next" : path === "contact" ? "Talk to our team" : "What to expect"}</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[#667085]">{path.startsWith("blog/category/") ? "Explore patient-friendly information and practical guidance from Inova." : path === "appointment" ? "We’ll help you confirm the service, timing and any preparation you need before your visit." : path === "contact" ? "Reach out for help with appointments, test preparation, home collection or result access." : "Our team supports patients and clinicians with clear information at each step of the diagnostic process."}</p>{path === "appointment" ? <ol className="mt-7 grid gap-3 sm:grid-cols-3">{serviceSteps.map((step, index) => <li key={step} className="rounded-xl border border-[#e0e7ef] bg-white p-4"><span className="text-xs font-semibold text-[#16836e]">0{index + 1}</span><p className="mt-2 text-xs leading-5 text-[#344054]">{step}</p></li>)}</ol> : <ul className="mt-7 grid gap-3 sm:grid-cols-2">{page.details.map((detail) => <li key={detail} className="flex items-start gap-3 rounded-lg border border-[#e5e9ed] bg-white p-4 text-sm leading-6"><Check className="mt-1 h-4 w-4 shrink-0 text-[#1681a8]"/>{detail}</li>)}</ul>}
-      {relatedItems.length > 0 && <div className="mt-9"><h3 className="text-sm font-semibold text-[#344054]">You may also be interested in</h3><div className="mt-3 grid gap-3 sm:grid-cols-2">{relatedItems.map(([key, item]) => <Link key={key} href={`/${key}`} className="flex items-center justify-between gap-3 rounded-lg border border-[#e0e7ef] bg-white p-4 text-sm font-medium text-[#344054] hover:border-[#a7c8ba] hover:text-[#176f5e]"><span>{item.title}</span><ArrowRight className="h-4 w-4 shrink-0"/></Link>)}</div></div>}
-      {anchors && <div className="mt-12 grid gap-5 sm:grid-cols-2"><article id="mission" className="scroll-mt-32 rounded-xl border border-[#e0e7ef] bg-white p-6"><h3 className="text-lg font-semibold">Our mission</h3><p className="mt-2 text-sm leading-6 text-[#667085]">To provide dependable diagnostic services that help patients and clinicians make informed healthcare decisions.</p></article><article id="vision" className="scroll-mt-32 rounded-xl border border-[#e0e7ef] bg-white p-6"><h3 className="text-lg font-semibold">Our vision</h3><p className="mt-2 text-sm leading-6 text-[#667085]">To make quality laboratory diagnostics accessible, trusted and centred on the people we serve.</p></article></div>}
-      {isContact && <div id="location" className="mt-10 scroll-mt-32 rounded-xl border border-[#e0e7ef] bg-white p-6"><h2 className="flex items-center gap-2 text-lg font-semibold"><MapPin className="h-5 w-5 text-[#147aa8]"/>Visit our centre</h2><p className="mt-3 text-sm text-[#667085]">1 Petrosyn Drive, Gwarinpa, Abuja, Nigeria</p><a className="mt-4 inline-block text-sm font-semibold text-[#147aa8]" href="https://www.google.com/maps/search/?api=1&query=1+Petrosyn+Drive%2C+Gwarinpa%2C+Abuja">Open directions <ArrowRight className="inline h-4 w-4"/></a><p className="mt-4 text-sm">Email <a className="font-semibold text-[#147aa8]" href="mailto:info@inovamedlab.com">info@inovamedlab.com</a></p></div>}
-    </div><aside className="h-fit rounded-2xl bg-[#eaf3f8] p-7"><FlaskConical className="h-7 w-7 text-[#147aa8]"/><h2 className="mt-4 text-xl font-semibold">Ready to get started?</h2><p className="mt-2 text-sm leading-6 text-[#667085]">Our team can help you choose a service and understand what to expect.</p><Link href="/appointment" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#092747] px-4 py-3 text-sm font-semibold text-white">Make an enquiry <ArrowRight className="h-4 w-4"/></Link><Link href="/checklab" className="mt-3 block text-sm font-semibold text-[#147aa8]">Open Patient Portal</Link></aside></section>}
-    {categoryPosts.length > 0 && <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:px-12"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categoryPosts.map((post) => <Link key={post.slug} href={`/blog/${post.slug}`} className="group overflow-hidden rounded-xl border border-[#e0e7e3] bg-white transition hover:border-[#aac9b9] hover:shadow-md"><div className="relative aspect-[16/9] overflow-hidden"><Image src={post.image} alt={post.imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105"/></div><div className="p-5"><p className="text-[9px] font-semibold uppercase tracking-wider text-[#31806c]">{post.category} · {post.readTime}</p><h3 className="mt-2 text-base font-semibold text-[#172d36]">{post.title}</h3><p className="mt-2 line-clamp-3 text-xs leading-5 text-[#667085]">{post.excerpt}</p><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#176f5e]">Read article <ArrowRight className="h-3.5 w-3.5"/></span></div></Link>)}</div></section>}
-  </main>;
+  return (
+    <main className="min-h-screen bg-[#f6f8f7] text-[#10233d]">
+      <section className="relative isolate overflow-hidden bg-[#071b35] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,#071b35_0%,#0b2b43_57%,#16463f_100%)]"
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-9 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.02fr_.98fr] lg:gap-14 lg:px-12 lg:py-20">
+          <div>
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/65">
+              <Link href="/" className="transition-colors hover:text-white">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" className="text-white/90">{page.title}</span>
+            </nav>
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[.16em] text-[#b8d86a]">
+              Inova Diagnostics
+            </p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">
+              {page.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+              {page.intro}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/appointment"
+                className="inline-flex min-h-12 items-center gap-2 rounded-md bg-[#c4dd72] px-5 text-sm font-semibold text-[#142b36] transition-colors hover:bg-[#d3e890]"
+              >
+                Make an enquiry <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/checklab"
+                className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/30 px-5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+              >
+                Patient portal
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative min-h-65 overflow-hidden rounded-lg bg-[#173b50] sm:min-h-90 lg:min-h-102.5">
+            <Image
+              src="/images/medical-team.avif"
+              alt="Inova medical professionals supporting patient care"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-[#071b35]/75 via-transparent to-transparent" />
+            <p className="absolute inset-x-5 bottom-5 text-sm font-semibold text-white sm:inset-x-7 sm:bottom-7 sm:text-base">
+              Clear guidance. Dependable diagnostics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {isDirectory ? (
+        <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+          <div className="mb-8 max-w-2xl sm:mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#16836e]">Browse Inova</p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#152b36] sm:text-3xl">
+              {path === "services" ? "Find the service you need" : path === "departments" ? "Explore our laboratory departments" : "Get to know Inova"}
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-[#667085] sm:text-base">
+              Choose an area to learn more about the work our team does and how to get started.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {directoryItems.map(([key, item], index) => (
+              <Link
+                key={key}
+                href={`/${key}`}
+                className="group flex min-h-56 flex-col border-t-2 border-[#dce7e1] bg-white p-5 transition-colors hover:border-[#176f5e] sm:p-6"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#edf6f1] text-[#176f5e]">
+                  <span className="text-xs font-semibold">{String(index + 1).padStart(2, "0")}</span>
+                </span>
+                <h3 className="mt-5 text-lg font-semibold text-[#172d36] transition-colors group-hover:text-[#176f5e]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#667085]">{item.intro}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#176f5e]">
+                  Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+          {anchors && (
+            <div className="mt-14 grid gap-5 border-t border-[#dfe7e3] pt-10 sm:grid-cols-2">
+              <article id="mission" className="scroll-mt-32 pr-5">
+                <h3 className="text-xl font-semibold text-[#152b36]">Our mission</h3>
+                <p className="mt-3 text-sm leading-6 text-[#667085]">To provide dependable diagnostic services that help patients and clinicians make informed healthcare decisions.</p>
+              </article>
+              <article id="vision" className="scroll-mt-32 border-t border-[#dfe7e3] pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+                <h3 className="text-xl font-semibold text-[#152b36]">Our vision</h3>
+                <p className="mt-3 text-sm leading-6 text-[#667085]">To make quality laboratory diagnostics accessible, trusted and centred on the people we serve.</p>
+              </article>
+            </div>
+          )}
+        </section>
+      ) : (
+        <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,.65fr)] lg:gap-16 lg:px-12 lg:py-20">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#16836e]">
+              {path.startsWith("services/") ? "Service overview" : path.startsWith("departments/") ? "Specialist department" : path.startsWith("blog/category/") ? "Explore articles" : path.startsWith("about/") ? "About Inova" : path === "appointment" ? "Plan your visit" : "Patient information"}
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#152b36] sm:text-3xl">
+              {path.startsWith("blog/category/") ? "Topics in this collection" : path === "appointment" ? "What happens next" : path === "contact" ? "Talk to our team" : "What to expect"}
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#667085] sm:text-base">
+              {path.startsWith("blog/category/") ? "Explore patient-friendly information and practical guidance from Inova." : path === "appointment" ? "We’ll help you confirm the service, timing and any preparation you need before your visit." : path === "contact" ? "Reach out for help with appointments, test preparation, home collection or result access." : "Our team supports patients and clinicians with clear information at each step of the diagnostic process."}
+            </p>
+
+            {path === "appointment" ? (
+              <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+                {serviceSteps.map((step, index) => (
+                  <li key={step} className="border-t-2 border-[#b8d86a] bg-white p-5">
+                    <span className="text-xs font-semibold text-[#16836e]">STEP 0{index + 1}</span>
+                    <p className="mt-3 text-sm leading-6 text-[#344054]">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {page.details.map((detail) => (
+                  <li key={detail} className="flex items-start gap-3 border-l-2 border-[#b8d86a] bg-white p-4 text-sm leading-6 text-[#344054] sm:p-5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#16836e]" />
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {relatedItems.length > 0 && (
+              <div className="mt-12 border-t border-[#dfe7e3] pt-8">
+                <h3 className="text-lg font-semibold text-[#344054]">You may also be interested in</h3>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {relatedItems.map(([key, item]) => (
+                    <Link key={key} href={`/${key}`} className="group flex items-center justify-between gap-3 border-b border-[#dfe7e3] py-4 text-sm font-medium text-[#344054] transition-colors hover:text-[#176f5e]">
+                      <span>{item.title}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {anchors && (
+              <div className="mt-12 grid gap-5 border-t border-[#dfe7e3] pt-8 sm:grid-cols-2">
+                <article id="mission" className="scroll-mt-32">
+                  <h3 className="text-lg font-semibold">Our mission</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#667085]">To provide dependable diagnostic services that help patients and clinicians make informed healthcare decisions.</p>
+                </article>
+                <article id="vision" className="scroll-mt-32 border-t border-[#dfe7e3] pt-5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                  <h3 className="text-lg font-semibold">Our vision</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#667085]">To make quality laboratory diagnostics accessible, trusted and centred on the people we serve.</p>
+                </article>
+              </div>
+            )}
+
+            {isContact && (
+              <div id="location" className="mt-12 border-t border-[#dfe7e3] pt-8 scroll-mt-32">
+                <h2 className="flex items-center gap-2 text-lg font-semibold text-[#152b36]"><MapPin className="h-5 w-5 text-[#147aa8]" />Visit our centre</h2>
+                <p className="mt-3 text-sm leading-6 text-[#667085]">1 Petrosyn Drive, Gwarinpa, Abuja, Nigeria</p>
+                <a className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#147aa8] hover:text-[#0d607f]" href="https://www.google.com/maps/search/?api=1&query=1+Petrosyn+Drive%2C+Gwarinpa%2C+Abuja">Open directions <ArrowRight className="h-4 w-4" /></a>
+                <p className="mt-4 text-sm text-[#344054]">Email <a className="font-semibold text-[#147aa8]" href="mailto:info@inovamedlab.com">info@inovamedlab.com</a></p>
+              </div>
+            )}
+          </div>
+
+          <aside className="h-fit border-t-2 border-[#b8d86a] bg-white p-6 sm:p-7 lg:sticky lg:top-8">
+            <FlaskConical className="h-7 w-7 text-[#147aa8]" />
+            <h2 className="mt-5 text-xl font-semibold text-[#152b36]">Ready to get started?</h2>
+            <p className="mt-3 text-sm leading-6 text-[#667085]">Our team can help you choose a service and understand what to expect.</p>
+            <Link href="/appointment" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-[#071b35] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#123653]">Make an enquiry <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/checklab" className="mt-4 flex items-center justify-between border-t border-[#e4e9e6] pt-4 text-sm font-semibold text-[#176f5e] hover:text-[#105541]">Open Patient Portal <ArrowRight className="h-4 w-4" /></Link>
+          </aside>
+        </section>
+      )}
+
+      {categoryPosts.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-20">
+          <div className="mb-7 border-t border-[#dfe7e3] pt-8">
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#16836e]">From the journal</p>
+            <h2 className="mt-2 text-2xl font-semibold text-[#152b36]">More in {page.title}</h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {categoryPosts.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="group overflow-hidden border border-[#e0e7e3] bg-white transition-colors hover:border-[#9bc7b4]">
+                <div className="relative aspect-video overflow-hidden bg-[#e7eeea]">
+                  <Image src={post.image} alt={post.imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div className="p-5 sm:p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#31806c]">{post.category} · {post.readTime}</p>
+                  <h3 className="mt-3 text-lg font-semibold leading-snug text-[#172d36]">{post.title}</h3>
+                  <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#667085]">{post.excerpt}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#176f5e]">Read article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
 }
 
 export async function generateMetadata({ params }: PageProps<"/[...slug]">) {

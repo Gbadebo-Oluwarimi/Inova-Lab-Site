@@ -53,7 +53,7 @@ Next.js metadata endpoints are present (`app/robots.ts`, `app/sitemap.ts`, `app/
 - There is no database driver, ORM, migration, connection string, or database schema in the checked-in project files.
 - Blog entries are static TypeScript objects in `lib/blog-posts.ts` and are bundled with the application at build/render time.
 - SEO descriptions and canonical settings are local code/configuration (`lib/seo/**` and `config/seo-routes.json`). Structured data is generated in-process.
-- The appointment wizard (`components/appointment-wizard.tsx`) reads the entered fields in the browser and constructs a `mailto:info@inovvadiagnosticsng.com` URL. The visitor's email application handles sending. The form does not POST to this website, a server route, or a database, and the website cannot confirm that the visitor sent the email.
+- The appointment wizard (`components/appointment-wizard.tsx`) reads the entered fields in the browser and constructs a `mailto:info@inovadiagnosticsng.com` URL. The visitor's email application handles sending. The form does not POST to this website, a server route, or a database, and the website cannot confirm that the visitor sent the email.
 - The LIS may persist clinical and laboratory data in its own service/database, but this repository reveals no details about that system's tables, API, access policy, or deployment. Those details require the LIS source, API documentation, or infrastructure configuration.
 
 ## Key communication flows

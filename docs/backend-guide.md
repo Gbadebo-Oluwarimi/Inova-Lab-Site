@@ -14,7 +14,7 @@ There are no API endpoints in this repository. No route handler accepts HTTP inp
 
 ### Appointment enquiries
 
-There is no API endpoint. The caller is `components/appointment-experience.tsx`; it opens `components/appointment-wizard.tsx`. The wizard collects enquiry details in client state, then builds a `mailto:info@inovvadiagnosticsng.com` link. The user must follow that link in an email application and send it. There is no server validation, persistence, permission check, delivery confirmation, or backend error handling. No booking is created by this website.
+There is no API endpoint. The caller is `components/appointment-experience.tsx`; it opens `components/appointment-wizard.tsx`. The wizard collects enquiry details in client state, then builds a `mailto:info@inovadiagnosticsng.com` link. The user must follow that link in an email application and send it. There is no server validation, persistence, permission check, delivery confirmation, or backend error handling. No booking is created by this website.
 
 ### Patient results and CheckLab
 
