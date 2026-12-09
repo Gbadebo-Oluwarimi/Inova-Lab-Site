@@ -47,7 +47,16 @@ export default async function InformationPage({ params }: PageProps<"/[...slug]"
   const directoryItems = directoryPrefix ? Object.entries(known).filter(([key]) => key.startsWith(directoryPrefix) && !key.slice(directoryPrefix.length).includes("/")) : [];
   const isDirectory = path === "services" || path === "departments" || path === "about";
   const relatedItems = directoryPrefix && !isDirectory ? directoryItems.filter(([key]) => key !== path).slice(0, 4) : [];
-  const categoryPosts = path.startsWith("blog/category/") ? blogPosts.filter((post) => post.categories?.includes(path.split("/").at(-1) ?? "")) : [];
+  const categorySlug = path.split("/").at(-1)?.toLowerCase() ?? "";
+  const categoryPosts = path.startsWith("blog/category/")
+    ? blogPosts.filter(
+        (post) =>
+          post.category
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") === categorySlug,
+      )
+    : [];
   const serviceSteps = path === "appointment" ? ["Tell us which test or service you need", "Our team confirms availability and preparation", "Visit Inova for your appointment"] : ["Confirm the right test with your clinician", "Follow the sample preparation guidance", "Review released results with your care team"];
   return <main className="relative min-h-screen bg-[#f7f9f8] text-[#10233d]">
     <section className="bg-[#edf4f1] px-5 py-9 sm:px-8 lg:px-12 lg:py-12"><div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.05fr_.95fr]"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#16836e]">Inova Diagnostics <span className="px-1 text-[#94a8a2]">/</span> {page.title}</p><h1 className="mt-4 max-w-3xl text-4xl font-semibold capitalize leading-[1.08] tracking-tight text-[#152b36] sm:text-5xl">{page.title}</h1><p className="mt-4 max-w-2xl text-base leading-7 text-[#596b6a]">{page.intro}</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/appointment" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#152b36] px-5 text-sm font-semibold text-white transition hover:bg-[#24434b]">Make an enquiry <ArrowRight className="h-4 w-4"/></Link><Link href="/checklab" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#c7d7d0] bg-white px-5 text-sm font-semibold text-[#176f5e] transition hover:bg-[#f5faf7]">Patient portal</Link></div></div><div className="relative min-h-[260px] overflow-hidden rounded-lg sm:min-h-[330px]"><Image src="/images/medical-team.avif" alt="Inova medical professionals supporting patient care" fill priority sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover"/><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#142c2b]/75 to-transparent px-5 pb-5 pt-14"><p className="text-sm font-semibold text-white">Clear guidance. Dependable diagnostics.</p></div></div></div></section>

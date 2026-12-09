@@ -30,7 +30,7 @@ export function AppointmentWizard() {
     ].join("\n");
 
     setEmailHref(
-      `mailto:info@inovamedlab.com?subject=${encodeURIComponent("Appointment enquiry")}&body=${encodeURIComponent(body)}`,
+      `mailto:info@inovvadiagnosticsng.com?subject=${encodeURIComponent("Appointment enquiry")}&body=${encodeURIComponent(body)}`,
     );
   };
 
