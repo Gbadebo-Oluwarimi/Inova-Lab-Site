@@ -79,14 +79,18 @@ export function BusinessSolutions() {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      const animateReveals = (useBlur: boolean) => {
         gsap.utils.toArray<HTMLElement>("[data-text-reveal]").forEach((text) => {
           gsap.fromTo(
             text,
-            { autoAlpha: 0.18, filter: "blur(6px)", y: 16 },
+            {
+              autoAlpha: 0.18,
+              ...(useBlur ? { filter: "blur(6px)" } : {}),
+              y: 16,
+            },
             {
               autoAlpha: 1,
-              filter: "blur(0px)",
+              ...(useBlur ? { filter: "blur(0px)" } : {}),
               y: 0,
               ease: "none",
               scrollTrigger: {
@@ -98,7 +102,10 @@ export function BusinessSolutions() {
             },
           );
         });
-      });
+      };
+
+      media.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => animateReveals(false));
+      media.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => animateReveals(true));
     }, sectionRef);
 
     return () => {

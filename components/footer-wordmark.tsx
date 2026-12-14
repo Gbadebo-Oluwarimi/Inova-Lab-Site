@@ -11,15 +11,19 @@ export function FooterWordmark() {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      const animateWordmark = (useBlur: boolean) => {
         if (!wordmarkRef.current) return;
 
         gsap.fromTo(
           wordmarkRef.current,
-          { autoAlpha: 0.18, filter: "blur(6px)", y: 16 },
+          {
+            autoAlpha: 0.18,
+            ...(useBlur ? { filter: "blur(6px)" } : {}),
+            y: 16,
+          },
           {
             autoAlpha: 1,
-            filter: "blur(0px)",
+            ...(useBlur ? { filter: "blur(0px)" } : {}),
             y: 0,
             ease: "none",
             scrollTrigger: {
@@ -30,7 +34,10 @@ export function FooterWordmark() {
             },
           },
         );
-      });
+      };
+
+      media.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => animateWordmark(false));
+      media.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => animateWordmark(true));
     }, wordmarkRef);
 
     return () => {
