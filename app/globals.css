@@ -14,6 +14,33 @@ body {
 	margin: 0;
 }
 
+.appointment-logo-dark {
+	filter: brightness(0) saturate(100%) invert(12%) sepia(28%) saturate(2193%)
+		hue-rotate(188deg) brightness(91%) contrast(99%);
+}
+
+.appointment-dialog {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(20, 39, 78, 0.3) transparent;
+}
+
+.appointment-dialog::-webkit-scrollbar {
+	width: 5px;
+}
+
+.appointment-dialog::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.appointment-dialog::-webkit-scrollbar-thumb {
+	border-radius: 0;
+	background: rgba(20, 39, 78, 0.3);
+}
+
+.appointment-dialog::-webkit-scrollbar-thumb:hover {
+	background: rgba(20, 39, 78, 0.5);
+}
+
 .insurer-marquee {
 	width: 100%;
 	min-width: 0;

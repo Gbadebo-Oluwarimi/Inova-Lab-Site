@@ -102,7 +102,7 @@ export function AppointmentExperience() {
         onClick={(event) => {
           if (event.target === dialogRef.current) setIsOpen(false);
         }}
-        className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-[780px] overflow-y-auto rounded-[10px] border-0 bg-white p-0 text-[#111827] shadow-[0_28px_90px_rgba(3,10,30,0.4)] backdrop:bg-[#07152e]/65 backdrop:backdrop-blur-md sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:rounded-[14px]"
+        className="appointment-dialog m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-[780px] overflow-y-auto border-0 bg-white p-0 text-[#111827] shadow-[0_28px_90px_rgba(3,10,30,0.4)] backdrop:bg-[#07152e]/65 backdrop:backdrop-blur-md sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"
       >
         <h2 id="appointment-dialog-title" className="sr-only">
           Book an appointment with Inova
@@ -119,9 +119,9 @@ export function AppointmentExperience() {
           <div className="mx-auto flex min-h-[min(720px,calc(100dvh-16px))] max-w-[680px] flex-col px-5 pb-7 pt-7 sm:px-10 sm:pb-9 sm:pt-10 md:px-12 md:py-12">
             <div className="mb-7 flex items-center pr-11 md:mb-9">
               <Link href="/" aria-label="Inova Diagnostics home" className="flex items-center">
-                <Image src="/inova-logo.svg" alt="Inova Diagnostics" width={151} height={51} className="h-auto w-[118px]" unoptimized />
+                <Image src="/inova-logo.svg" alt="Inova Diagnostics" width={151} height={51} priority unoptimized className="appointment-logo-dark h-auto w-[105px] sm:w-[118px]" />
               </Link>
-          </div>
+            </div>
             {isOpen && <AppointmentWizard />}
           </div>
         </div>
