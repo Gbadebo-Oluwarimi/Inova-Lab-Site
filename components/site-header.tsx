@@ -130,7 +130,7 @@ const menuData: Record<string, MenuData> = {
       {
         title: "Health Screening",
         description:
-          "Preventive health checks and comprehensive screening.",
+          "Ask which screening investigations are currently available.",
         href: "/services/health-screening",
         icon: "♡",
       },
@@ -460,7 +460,7 @@ export function SiteHeader() {
     <header
       className={`inset-x-0 z-50 ${
         isHomePage
-          ? "absolute top-10"
+          ? "absolute top-0 sm:top-10"
           : "relative top-0 bg-[#07152e] shadow-[0_8px_24px_rgba(7,21,46,0.12)]"
       }`}
       onMouseLeave={() => setActiveMenu(null)}

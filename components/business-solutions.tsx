@@ -154,7 +154,7 @@ export function BusinessSolutions() {
           <AppointmentButton compact />
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.65fr_1fr] lg:grid-cols-[1.8fr_1fr]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.8fr_1fr]">
           <div ref={slideRef} className="group relative min-h-[330px] overflow-hidden rounded-2xl bg-[#182b35] shadow-[0_18px_48px_rgba(17,24,39,0.16)] sm:min-h-[390px] lg:min-h-[440px]">
             <Image
               key={slide.alt}
@@ -190,19 +190,17 @@ export function BusinessSolutions() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-2xl bg-[#080d20] p-6 text-white shadow-[0_18px_48px_rgba(17,24,39,0.12)] sm:min-h-[310px] sm:p-8 lg:min-h-[340px]">
-            <div className="flex justify-end">
-              <Plus className="h-8 w-8 text-[#daddff]" strokeWidth={1.5} aria-hidden="true" />
-            </div>
+          <div className="relative h-fit min-h-[280px] overflow-hidden rounded-2xl bg-[#080d20] p-6 pt-7 text-white shadow-[0_18px_48px_rgba(17,24,39,0.12)] sm:p-8 lg:h-full lg:min-h-[340px]">
+            <Plus className="absolute right-5 top-5 h-8 w-8 text-[#daddff] sm:right-7 sm:top-7" strokeWidth={1.5} aria-hidden="true" />
 
-            <div data-text-reveal className="mt-4">
+            <div data-text-reveal className="relative max-w-[560px]">
               <p className="mb-3 text-[10px] font-semibold uppercase tracking-[1.8px] text-[#cfd6ff]">
                 What guides our work
               </p>
-              <h3 className="max-w-[300px] text-[22px] font-semibold leading-tight tracking-[-0.03em] sm:text-[26px]">
+              <h3 className="max-w-[420px] pr-8 text-[22px] font-semibold leading-tight tracking-[-0.03em] sm:text-[26px]">
                 Better care starts with dependable answers.
               </h3>
-              <p className="mt-3 max-w-[310px] text-[12px] leading-[1.7] text-white/75 sm:text-[13px]">
+              <p className="mt-3 max-w-[480px] text-[12px] leading-[1.7] text-white/75 sm:text-[13px]">
                 We value clinical accuracy, respectful service, and timely
                 support. These principles shape each interaction, from the
                 first conversation through to sharing results with the people
