@@ -3,7 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { SvgActionButton } from "@/components/svg-action-button";
 
 export const metadata: Metadata = {
-  title: "Page not found | Inova Labs Diagnostic",
+  title: "Page not found | Inova Diagnostics",
+  alternates: { canonical: "https://inovadiagnosticsng.com/404" },
+  robots: { index: false, follow: true },
   description: "The page you’re looking for could not be found.",
 };
 
@@ -23,7 +25,7 @@ export default function NotFound() {
           <div className="relative mx-auto w-full max-w-[1440px]">
           <div className="max-w-[680px]">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[2px] text-[#536ba2]">
-              INOVA LABS DIAGNOSTIC
+              INOVA DIAGNOSTICS
             </p>
             <p className="text-[clamp(88px,20vw,190px)] font-semibold leading-[0.78] tracking-[-0.09em] text-[#10234b]">
               404
@@ -38,7 +40,7 @@ export default function NotFound() {
             <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
               <SvgActionButton href="/" label="Back to Home" />
               <a
-                href="mailto:info@inovamedlab.com"
+                href="mailto:info@inovadiagnosticsng.com"
                 className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#273d75] transition-colors hover:text-[#536ba2] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#536ba2]"
               >
                 Contact our team

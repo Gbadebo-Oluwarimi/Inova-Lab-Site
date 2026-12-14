@@ -14,59 +14,59 @@ const stories = [
   {
     id: 1,
     image: advancedTestingImage,
-    category: "OUR SERVICES",
-    title: "Advanced Laboratory Testing",
+    category: "TEST ENQUIRIES",
+    title: "Ask about a laboratory test",
     description:
-      "Accurate laboratory investigations supported by modern diagnostic technology.",
+      "Contact Inova to confirm whether the investigation you need is currently available.",
     href: "/services",
   },
   {
     id: 2,
     image: specialistImage,
-    category: "OUR SPECIALISTS",
-    title: "Expertise You Can Trust",
+    category: "LOCATION",
+    title: "Find our Garki II address",
     description:
-      "Our dedicated professionals are committed to delivering reliable results.",
+      "Call or WhatsApp with your question, and confirm the next steps before travelling.",
     href: "/about/our-team",
   },
   {
     id: 3,
     image: patientCareImage,
-    category: "PATIENT CARE",
-    title: "Your Health Comes First",
+    category: "PATIENT INFORMATION",
+    title: "Plan a visit",
     description:
-      "A welcoming environment designed around your comfort and healthcare needs.",
+      "Call or WhatsApp to confirm availability, price, preparation and timing before travelling.",
     href: "/patient-care",
   },
   {
     id: 4,
     image: qualityImage,
-    category: "QUALITY ASSURANCE",
-    title: "Committed to Excellence",
+    category: "CONTACT",
+    title: "Contact Inova Diagnostics",
     description:
-      "Quality-driven processes that support accurate and dependable diagnosis.",
+      "Ask us for current information about the laboratory process and any preparation needed.",
     href: "/about/quality",
   },
 ];
 
 const statistics = [
   {
-    number: "1,000+",
-    title: "Lives saved",
+    number: "400+",
+    title: "Lives Impacted",
     description:
-      "Timely diagnostic services help patients and care teams make informed decisions and take meaningful steps toward better health.",
+      "Helping patients make informed healthcare decisions through timely, accurate and reliable diagnostic services.",
   },
   {
     number: "800+",
-    title: "Lives saved",
+    title: "Patients Served",
     description:
-      "We are committed to compassionate patient care and dependable results that support people through important moments in their health journey.",
+      "Delivering compassionate, patient-centred care with a commitment to accuracy, comfort and confidentiality.",
   },
   {
-    number: "30+",
-    title: "Years of experience",
+    number: "20+",
+    title: "Years of Experience",
     description:
-      "For more than three decades, our team has supported patients and healthcare professionals with diagnostic services in Abuja.",
+      "Over two decades of providing dependable diagnostic services to patients and healthcare professionals across Abuja.",
   },
 ];
 
@@ -147,9 +147,8 @@ export default function ImpactSection() {
           </div>
           <div className="flex max-w-[460px] flex-col justify-between gap-6 md:ml-auto md:items-end md:text-right">
             <p className="text-[13px] leading-[1.8] text-white/65 md:text-right sm:text-[14px]">
-              Discover how Inova is committed to advancing healthcare through
-              reliable diagnostic services, modern laboratory technology and
-              professional medical expertise.
+              Use these links to check our location, ask about a specific test,
+              and confirm practical details before your visit.
             </p>
             <div className="flex items-center gap-3 lg:hidden">
               <button

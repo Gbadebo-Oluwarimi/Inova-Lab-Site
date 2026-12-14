@@ -4,7 +4,7 @@
 
 This repository is a public, frontend-only Next.js App Router website. The application routes live in `app/`; reusable UI lives in `components/`; SEO helpers live in `lib/seo/`. Next.js 16.4.5 renders the site and serves static assets. The website has no API route handlers (`route.ts`), server actions (`"use server"`), database client, schema/migrations, authentication provider, or server-side external-service client in the repository. No database writes or reads are implemented here. The CheckLab demo keeps its deliberately fictional state in React component memory only.
 
-`app/layout.tsx` provides the shared font, global `SiteHeader`, `SiteFooter`, `AppointmentExperience`, smooth-scroll wrapper, metadata defaults and JSON-LD. `app/page.tsx` composes the home page. Informational pages are served by `app/[...slug]/page.tsx`; the patient demo is `app/checklab/page.tsx`; blog listing is `app/blog/page.tsx`. `components/site-header.tsx` owns the desktop and mobile mega-menu configuration. `components/appointment-experience.tsx` and `components/appointment-wizard.tsx` provide a client-side appointment enquiry that creates an email link; it does not submit to a backend.
+`app/layout.tsx` provides the shared font, global `SiteHeader`, `SiteFooter`, `AppointmentExperience`, smooth-scroll wrapper, metadata defaults, analytics hook, and JSON-LD. `app/page.tsx` composes the home page. Informational pages are served by `app/[...slug]/page.tsx`; contact, FAQ, location, policy and blog routes have explicit page files. The CheckLab demo is split between `app/checklab/page.tsx` (server metadata) and `app/checklab/checklab-demo.tsx` (fictional client UI). Patient guides are in `lib/blog-content.ts`. `components/site-header.tsx` owns the desktop and mobile mega-menu configuration. The appointment enquiry creates an email draft; it does not submit to a backend.
 
 ## API reference by feature
 
@@ -18,11 +18,11 @@ There is no API endpoint. The caller is `components/appointment-experience.tsx`;
 
 ### Patient results and CheckLab
 
-There is no API endpoint, account system, or patient database integration. `app/checklab/page.tsx` holds `signedIn` and selected report ID in React state. “Try demo portal” switches the local UI to a hard-coded fictional patient and three hard-coded test records. Selecting a released test shows hard-coded measurements. The processing test has no report action. Sign-out resets the component state. Refreshing the page resets the demo. There are no credentials, permission checks, database queries, external service calls, persistence, or backend error responses; this demo must not be used for real patient data.
+There is no API endpoint, account system, or patient database integration. `app/checklab/checklab-demo.tsx` holds `signedIn` and selected report ID in React state. “Try demo portal” switches the local UI to a hard-coded fictional patient and test records. The page now displays a prominent fictional-data warning and is noindex. There are no credentials, permission checks, database queries, persistence, or backend error responses; the demo must not be used for real patient data.
 
 ### Blog and content
 
-`app/blog/page.tsx` reads local in-repository content from `lib/blog-posts.ts` (no database call). Blog category menu links are served by `app/[...slug]/page.tsx` as locally authored informational pages; there is no category API or CMS integration.
+`app/blog/page.tsx` and `app/blog/[slug]/page.tsx` read static in-repository content from `lib/blog-content.ts` (no database call). The guides are marked noindex pending clinical review. There is no CMS or category API integration.
 
 ## Catalogue, lab orders and results lifecycle
 
@@ -37,8 +37,8 @@ The staff LIS link in `components/site-header.tsx` points to `https://lis.inovad
 | Change desktop/mobile navigation labels, links, featured cards or dropdown groups | `components/site-header.tsx` (`navigation`, `menuData`) |
 | Change global header/footer or shared shell | `app/layout.tsx`, `components/site-header.tsx`, `components/site-footer.tsx` |
 | Add or edit an informational destination | `app/[...slug]/page.tsx` (`known` page data and page template) |
-| Change Patient Portal demo, test statuses, measurements or sign-in/sign-out UI | `app/checklab/page.tsx` (fictional client-side data only) |
+| Change Patient Portal demo, test statuses, measurements or sign-in/sign-out UI | `app/checklab/checklab-demo.tsx` (fictional client-side data only) |
 | Change appointment enquiry interaction | `components/appointment-experience.tsx`, `components/appointment-wizard.tsx` |
-| Change blog content | `lib/blog-posts.ts`, `app/blog/page.tsx` |
+| Change patient guide content | `lib/blog-content.ts`, `app/blog/page.tsx`, `app/blog/[slug]/page.tsx` |
 | Change SEO defaults or canonical metadata | `lib/seo/metadata.ts`, `lib/seo/config.ts`, `lib/seo/canonical.ts` |
 | Add a real booking, catalogue, order or results backend | No implementation exists; add the chosen authenticated API/service and persistence layer before connecting production patient data |

@@ -1,8 +1,14 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { SvgActionButton } from "@/components/svg-action-button";
+import {
+  businessAddressText,
+  businessEmail,
+  businessHoursText,
+  businessPhoneDisplay,
+  businessWhatsAppUrl,
+} from "@/lib/seo/config";
 
-const address = "1 Petrosyn Drive, Gwarinpa, Abuja, Nigeria";
-const mapQuery = encodeURIComponent(address);
+const mapQuery = encodeURIComponent("9.03931152070714,7.501784199999999");
 
 export function LocationSection() {
   return (
@@ -17,7 +23,7 @@ export function LocationSection() {
       <div className="relative mx-auto grid max-w-[1440px] gap-5 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-7 lg:px-12">
         <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-white/80 bg-[#d8e2f4] shadow-[0_20px_55px_rgba(29,52,92,0.12)] sm:min-h-[380px] lg:min-h-[430px]">
           <iframe
-            title="Map to Inova Labs Diagnostic in Gwarinpa, Abuja"
+            title="Map to Inova Diagnostics in Garki II, Abuja"
             src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`}
             className="absolute inset-0 h-full w-full border-0 grayscale-[0.15]"
             loading="lazy"
@@ -44,22 +50,32 @@ export function LocationSection() {
               id="location-heading"
               className="max-w-[440px] text-[30px] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[38px]"
             >
-              Visit our diagnostic centre in Abuja.
+              Visit Inova Diagnostics in Garki II, Abuja.
             </h2>
             <p className="mt-5 flex items-start gap-2.5 text-[12px] leading-[1.75] text-white/75 sm:text-[13px]">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#cbd3ff]" aria-hidden="true" />
-              <span>{address}</span>
+              <span>{businessAddressText}</span>
             </p>
             <p className="mt-3 max-w-[370px] text-[12px] leading-[1.75] text-white/65 sm:text-[13px]">
-              Get in touch with our team for directions, service information, or help planning your visit.
+              <span className="block">Call or WhatsApp us for directions, service information, or help planning your visit.</span>
             </p>
             <a
-              href="mailto:info@inovamedlab.com"
+              href={`mailto:${businessEmail}`}
               className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium text-[#dce4ff] underline decoration-[#8297d0] underline-offset-4 transition-colors hover:text-white"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              info@inovamedlab.com
+              {businessEmail}
             </a>
+            <a href="tel:+2349035261055" className="flex min-h-10 items-center gap-2 text-[12px] font-medium text-[#dce4ff] hover:text-white">
+              <Phone className="h-4 w-4" aria-hidden="true" />{businessPhoneDisplay} (Calls)
+            </a>
+            <a href={businessWhatsAppUrl} target="_blank" rel="noreferrer" className=" flex min-h-10 items-center gap-2 text-[12px] font-medium text-[#dce4ff] hover:text-white">
+              <Phone className="h-4 w-4" aria-hidden="true" />{businessPhoneDisplay} (WhatsApp)
+            </a>
+            <p className="min-h-10 flex items-start gap-2 text-[12px] leading-[1.7] text-white/75">
+              <Clock3 className=" font-bold h-4 w-4 shrink-0 text-[#cbd3ff]" aria-hidden="true" />
+              <span>{businessHoursText}</span>
+            </p>
             <div className="mt-7">
               <SvgActionButton
                 href="/appointment"

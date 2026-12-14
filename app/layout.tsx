@@ -4,10 +4,12 @@ import { Suspense } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   generateOrganizationJsonLd,
+  generateLocalBusinessJsonLd,
   generateWebsiteJsonLd,
 } from "@/lib/seo/structured-data";
 import { createDefaultMetadata } from "@/lib/seo/metadata";
 import { SiteChrome } from "@/components/site-chrome";
+import { Analytics } from "@/components/seo/analytics";
 import "./globals.css";
 
 const gellix = localFont({
@@ -25,10 +27,12 @@ export const metadata: Metadata = createDefaultMetadata();
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en-NG">
       <body className={gellix.className}>
         <JsonLd data={generateOrganizationJsonLd()} />
+        <JsonLd data={generateLocalBusinessJsonLd()} />
         <JsonLd data={generateWebsiteJsonLd()} />
+        <Analytics />
         <Suspense fallback={children}>
           <SiteChrome>{children}</SiteChrome>
         </Suspense>

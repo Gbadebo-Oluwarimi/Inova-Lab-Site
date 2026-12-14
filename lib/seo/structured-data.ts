@@ -58,7 +58,8 @@ export function generateLocalBusinessJsonLd(
 
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["MedicalOrganization", "MedicalLaboratory"],
+    "@id": `${siteConfig.url}/#organization`,
     name: business.name,
     description: business.description,
     url: siteConfig.url,
@@ -75,6 +76,10 @@ export function generateLocalBusinessJsonLd(
     openingHoursSpecification: business.hours?.length
       ? toOpeningHours(business.hours)
       : undefined,
+    openingHours: business.hours?.length
+      ? ["Mo-Su 00:00-23:59"]
+      : undefined,
+    priceRange: undefined,
     areaServed: business.serviceAreas,
     sameAs: business.socialProfiles?.length ? business.socialProfiles : undefined,
     hasMap: business.googleMapsUrl,
@@ -134,6 +139,25 @@ export function generateBreadcrumbJsonLd(
   };
 }
 
+export function generateFaqJsonLd(
+  questions: Array<{ question: string; answer: string }>,
+): JsonLdObject | null {
+  const mainEntity = questions
+    .filter((item) => item.question.trim() && item.answer.trim())
+    .map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    }));
+  if (!siteConfig.urlIsConfigured || mainEntity.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity,
+  };
+}
+
 export function generateServiceJsonLd(
   service: ServiceInformation,
 ): JsonLdObject | null {
@@ -166,7 +190,9 @@ export function generateArticleJsonLd(
     description: article.description ?? article.excerpt,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    image: article.image,
+    image: article.image
+      ? new URL(article.image, siteConfig.url).toString()
+      : undefined,
     author: article.authorName
       ? { "@type": "Person", name: article.authorName }
       : undefined,

@@ -1,106 +1,62 @@
-# SEO Foundation Setup
+# SEO and production setup
 
-This project contains technical SEO infrastructure only. It has no designed pages, business copy, location pages, or client-specific structured data. The root route is an intentionally blank, noindex App Router placeholder so the project remains buildable while website development is pending.
+The site uses Next.js 16.4.5 App Router pages, server-rendered route content, the Next.js Metadata API, an indexable-route registry, and Schema.org JSON-LD. The production canonical origin defaults to `https://inovadiagnosticsng.com`; `www` and HTTP requests for that host are redirected to HTTPS on the apex host by `proxy.ts`.
 
-## Configuration Files
+## Verified business values currently in code
 
-- `lib/seo/config.ts` centralizes the production origin, site name and description, deployment/indexing state, icon paths, and optional business profile.
-- `.env.example` lists the environment variables. Copy it to `.env.local` for local work, then replace the TODO/example values with client-approved facts.
-- `lib/seo/metadata.ts` builds default metadata and page-level metadata using the Next.js Metadata API. It sets `metadataBase`, title defaults/templates, descriptions, canonicals, robots rules, Open Graph, Twitter cards, and optional icons/social images.
-- `lib/seo/canonical.ts` creates same-origin absolute canonical URLs, removes query strings/fragments, and normalizes trailing slashes.
-- `config/seo-routes.json` is the indexable-route registry used by `app/sitemap.ts` and the validator. It is empty until real pages exist.
-- `app/robots.ts` allows production crawling and points to the sitemap when indexing is enabled. Development and staging disallow crawling; non-production metadata is also noindex.
-- `app/manifest.ts` prepares a web manifest and only advertises icons when icon paths are configured.
-- `lib/seo/types.ts` contains page SEO, keyword mapping, service, location, business, blog, and article types.
-- `lib/seo/structured-data.ts` provides Organization, LocalBusiness, WebSite, WebPage, BreadcrumbList, Service, Article, and Place generators. Generators omit unavailable fields and return `null` when the required real business/site details are missing.
-- `components/seo/json-ld.tsx` is a reusable Server Component that safely serializes JSON-LD.
-- `next.config.ts` preserves the generated Next.js cache-component settings, enables compression, disables the powered-by header, configures AVIF/WebP image output, sets `trailingSlash: false`, and adds conservative security headers. HSTS is sent only in production.
-- `scripts/validate-seo.mjs` performs local route-registry/config checks and can optionally check a deployed site's robots.txt, sitemap, metadata, JSON-LD, and internal links.
+- Name: Inova Diagnostics
+- Address: No 29 Port Harcourt Crescent, Off Gimbiya Street, Opposite FIRS, Garki II Abuja
+- Phone and WhatsApp: `+2349035261055`
+- Email: `info@inovadiagnosticsng.com`
+- Hours supplied: 24 hours every day
+- Coordinates: `9.03931152070714, 7.501784199999999`
 
-No analytics IDs, social profiles, business addresses, hours, phone numbers, coordinates, ratings, or reviews have been invented. The existing `inova-comps/` assets are left unchanged and are not assumed to be approved brand or social-sharing images.
+The test catalogue, service areas, accreditations/licences, named staff and medical reviewers, social profiles, prices, result times, GA4 ID and Search Console verification token were not provided. The code does not emit those missing values as facts. Test and article routes with unconfirmed content are noindex and omitted from the sitemap pending verification/review.
 
-## Production Domain and Indexing
+## Environment settings
 
-Set these deployment variables:
+Set these in the production deployment environment:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://www.your-real-domain.example
-NEXT_PUBLIC_SITE_NAME=Client-approved business or website name
-NEXT_PUBLIC_SITE_DESCRIPTION=Accurate, client-approved website description
-SEO_DEPLOYMENT_ENV=production
+NEXT_PUBLIC_SITE_URL=https://inovadiagnosticsng.com
 SEO_INDEXING_ENABLED=true
+NEXT_PUBLIC_GA4_ID=TODO
+NEXT_PUBLIC_GSC_TOKEN=TODO
 ```
 
-Replace the example hostname with the canonical HTTPS origin. Do not include a path, query, or trailing slash. With a placeholder or invalid domain, the global metadata stays noindex and the sitemap remains empty. Production `robots.txt` still allows crawling so valid production pages are not accidentally blocked. Set `SEO_DEPLOYMENT_ENV=staging` on preview/staging deployments; staging is noindex and disallowed in robots.txt. Local development defaults to the same safeguards.
+`NEXT_PUBLIC_SITE_URL` defaults to the supplied apex domain and must remain the same canonical HTTPS host. `SEO_INDEXING_ENABLED=false` makes page metadata noindex; do not use it on the public production deployment. `NEXT_PUBLIC_GA4_ID` is ignored unless it matches a GA4 `G-...` measurement ID. `NEXT_PUBLIC_GSC_TOKEN` is ignored unless it resembles a verification token. No real analytics or Search Console credentials were supplied, so these integrations are inactive until configured.
 
-`SEO_INDEXING_ENABLED=false` is an explicit production noindex override. Do not set it to `false` on the public production deployment after launch.
+The app-level proxy redirects requests for `inovadiagnosticsng.com` and `www.inovadiagnosticsng.com` to HTTPS `inovadiagnosticsng.com`. The hosting/CDN layer must pass trusted `x-forwarded-host` and `x-forwarded-proto` values, or enforce the same redirect itself. Hosting platform details were not provided; verify this behavior on the actual production host before launch.
 
-The framework's generated root route currently returns `null`, sets noindex, and is omitted from the sitemap. Keep it that way until a real page is approved; replace it during later website development.
+## Indexing and routes
 
-## Business Information
+- `app/robots.ts` permits crawling and references the canonical sitemap.
+- `app/sitemap.ts` emits only entries in `config/seo-routes.json` marked `indexable: true`.
+- Add a route to that registry only when it exists, has accurate unique content and metadata, returns successfully, and is intended for Google indexing.
+- Keep utility, draft, unverified service, clinical-review-pending, and fictional demo pages noindex and out of the sitemap.
+- Route metadata uses `createPageMetadata()` to set a self-canonical, unique title/description, Open Graph and Twitter tags. Blog and draft pages intentionally remain noindex until approval.
+- Unknown catch-all paths return the branded `app/not-found.tsx` page rather than generic copy.
 
-Enter verified values in the environment, not in the structured-data generators. Optional fields include business name/description/category, phone/email, address components, latitude/longitude, opening-hours JSON, comma-separated service areas and social profile URLs, Google Maps URL, and an approved logo URL. Leave a field blank when the client has not supplied it.
+## Structured data
 
-`SEO_BUSINESS_HOURS_JSON` accepts an array such as:
+The root layout renders Organization, MedicalOrganization/MedicalLaboratory, and WebSite JSON-LD with the supplied name, address, telephone, email, location, opening hours, and logo. Missing price range, service areas and social links are omitted. Breadcrumb JSON-LD is rendered with visible breadcrumbs. FAQPage schema is emitted only beside the matching visible questions. Blog article schema omits an author name until the business supplies one. No review, price, accreditation, or named expert schema is fabricated.
 
-```json
-[{"dayOfWeek":"Monday","opens":"09:00","closes":"17:00"}]
-```
+Validate deployed JSON-LD using Schema.org Validator and Google's Rich Results Test. Schema validity does not guarantee a Google rich result.
 
-The LocalBusiness generator does not emit an address, geo coordinates, opening hours, or social profiles unless those values are present. It does not create ratings or reviews. The category value is stored for future content/schema decisions; it is not guessed into a schema type.
+## Analytics and verification
 
-## Page Metadata
+When a valid `NEXT_PUBLIC_GA4_ID` is configured, the site loads GA4 and records call clicks, WhatsApp clicks, and form submission events without sending field values. The appointment form currently creates a `mailto:` draft; it does not submit data to a server or create a booking. Review consent, cookie, and privacy requirements before enabling analytics.
 
-Keep route files as Server Components and export page metadata through the helper:
+Set `NEXT_PUBLIC_GSC_TOKEN` only after generating the site's actual Google Search Console HTML-tag token. Do not deploy a TODO value. The draft privacy notice must be completed and approved before enabling analytics.
 
-```tsx
-import { createPageMetadata } from "@/lib/seo/metadata";
+## Performance and hosting
 
-export const metadata = createPageMetadata({
-  title: "Client-approved page title",
-  description: "A unique, factual description of this page.",
-  path: "/approved-route",
-  keywords: ["client-approved topic"],
-});
-```
+- `next.config.ts` enables compression, AVIF/WebP image optimization, and week-long revalidation caching for public `/images/` assets. Next.js hashed build assets use the framework's immutable caching behavior.
+- The homepage video elements use `preload="none"`; they may play after hydration. `next/font/local` uses one local family with `display: swap`.
+- Measure production Core Web Vitals and Lighthouse on a representative mobile device/network. No Lighthouse, CrUX, or Search Console access was available, so no before/after score is claimed.
+- The hosting provider was not identified. Configure TLS, trusted forwarding headers, gzip/Brotli, and cache behavior at the deployment/CDN layer, then verify redirects and response headers against the live site.
 
-The canonical is derived from `path` unless `canonical` is deliberately supplied. Set `noIndex: true` for private, utility, duplicate, or pre-launch pages. Add only indexable, published routes to `config/seo-routes.json`, with their canonical URL, unique title/description, and `indexable: true`; do not include redirects, query variants, or noindex routes.
-
-Example registry entry (replace with an actual route when it exists):
-
-```json
-[
-  {
-    "path": "/approved-route",
-    "canonical": "/approved-route",
-    "title": "Client-approved page title",
-    "description": "A unique, factual description of this page.",
-    "indexable": true
-  }
-]
-```
-
-## Structured Data
-
-Import the relevant generator and pass its result to `JsonLd` in the future page or layout that owns that entity. For example, use `generateBreadcrumbJsonLd([{ name, path }, ...])` for a visible breadcrumb trail and `generateServiceJsonLd(service)` only for a real service page. The root layout already renders Organization and WebSite JSON-LD when enough real configuration exists; both generators return `null` while their required details are missing. Article dates, author, image, and publisher must come from the actual article record.
-
-Use the Schema.org validator and Google's Rich Results Test after deploying real content. A syntactically valid JSON-LD block does not guarantee a rich result.
-
-## Icons and Social Sharing
-
-Provide approved assets in the future and set `NEXT_PUBLIC_FAVICON_PATH`, `NEXT_PUBLIC_APPLE_ICON_PATH`, and `NEXT_PUBLIC_DEFAULT_OG_IMAGE` to their public paths (for example `/favicon.ico`, `/apple-icon.png`, `/og-image.jpg`). These are intentionally blank by default; no placeholder image is served or referenced. The OG image should be a real, representative brand image with appropriate dimensions and alt/ownership approval.
-
-## Sitemap and Search Console
-
-`app/sitemap.ts` generates `/sitemap.xml` from the indexable entries in `config/seo-routes.json`. Add a route only after it exists, returns successfully, has unique metadata, and is intended for search. The sitemap is empty until then. After deployment, open `https://your-real-domain/sitemap.xml`, confirm it contains only canonical production URLs, then add/verify the domain in Google Search Console and submit `/sitemap.xml` under **Sitemaps**. Also inspect important URLs with URL Inspection and monitor indexing/Coverage reports. Do not submit a staging sitemap.
-
-## Google Analytics
-
-Create a GA4 property and web data stream in the client's Google Analytics account, then record the measurement ID in the deployment secret/configuration system. Implement the official Google tag through an approved analytics integration during website development, with the client's consent-management and privacy requirements. No tracking script is installed by this SEO-only foundation. Verify events in GA4 Realtime/DebugView after deployment and ensure the production and staging environments are distinguished.
-
-## Validation Before Deployment
-
-Run the local checks and production build:
+## Local checks
 
 ```sh
 npm run seo:validate
@@ -108,22 +64,10 @@ npm run lint
 npm run build
 ```
 
-Local validation checks the SEO route registry for missing/duplicate titles, paths, and canonicals. The empty registry and skipped live checks are expected before pages are added. To make missing deployment values blocking, set the real values and run:
+The package has no test script. For live checks after deployment, run:
 
 ```sh
-SEO_VALIDATE_PRODUCTION=true SEO_DEPLOYMENT_ENV=production NEXT_PUBLIC_SITE_URL=https://your-real-domain.example NEXT_PUBLIC_SITE_NAME="Approved name" NEXT_PUBLIC_SITE_DESCRIPTION="Approved description" npm run seo:validate
+SEO_CHECK_URL=https://inovadiagnosticsng.com npm run seo:validate
 ```
 
-After deploying or starting the production server, validate live endpoints and generated pages:
-
-```sh
-SEO_CHECK_URL=https://your-real-domain.example npm run seo:validate
-```
-
-The live mode checks robots.txt/sitemap.xml availability and XML locations, then checks sitemap pages for title, description, canonical, parseable JSON-LD, duplicate title/canonical values, and broken internal anchor links. When real pages exist, also run an external crawler and validate redirects, image responses/alt text, and links not discoverable from sitemap pages. Search Console and Schema.org validation remain external checks.
-
-## Performance and Routing Notes
-
-The project keeps the generated Next.js 16 cache-component/partial-prefetching defaults and relies on Next.js production build optimizations. Use `next/image` for future page images; AVIF and WebP output are configured, and no remote hosts are allowlisted until an image provider is selected. Use `next/font` (local or Google) when a real typeface is chosen; no font or visual design has been selected here.
-
-Compression is enabled. No custom cache lifetimes or redirects are added without content and hosting requirements. `trailingSlash: false` is the canonical route convention; add explicit permanent redirects only when real legacy URLs are known. Review CSP, Permissions-Policy, HSTS subdomain policy, and any iframe requirements with the hosting/security owner before tightening them.
+Live endpoint, redirect, and mobile performance checks require a deployed origin. Before publishing service or health content, supply the actual test list, service areas, credentials, current prices/timings if displayed, and a qualified medical reviewer.

@@ -34,9 +34,21 @@ function getSocialImage(image?: string): string | undefined {
   }
 }
 
+function fitMetaDescription(value: string): string {
+  let description = value.replace(/\s+/g, " ").trim();
+  if (description.length < 150) {
+    description = `${description} Call or WhatsApp 0903 526 1055 to confirm your test before visiting.`;
+  }
+  if (description.length <= 160) return description;
+
+  const shortened = description.slice(0, 157);
+  const lastWordBoundary = shortened.lastIndexOf(" ");
+  return `${shortened.slice(0, lastWordBoundary > 145 ? lastWordBoundary : 157).trimEnd()}…`;
+}
+
 export function createPageMetadata(page: PageSeoMetadata): Metadata {
   const canonical = getCanonicalUrl(page.canonical ?? page.path);
-  const description = page.description ?? siteConfig.description;
+  const description = fitMetaDescription(page.description ?? siteConfig.description);
   const image = getSocialImage(page.image);
   const robots = page.noIndex ? noIndexMetadata.robots : defaultRobots;
 
@@ -59,7 +71,18 @@ export function createPageMetadata(page: PageSeoMetadata): Metadata {
       description,
       ...(image ? { images: [image] } : {}),
     },
+    ...(validVerificationToken(process.env.NEXT_PUBLIC_GSC_TOKEN)
+      ? {
+          verification: {
+            google: process.env.NEXT_PUBLIC_GSC_TOKEN.trim(),
+          },
+        }
+      : {}),
   };
+}
+
+function validVerificationToken(value: string | undefined): value is string {
+  return Boolean(value && /^[a-zA-Z0-9_=-]{10,}$/.test(value.trim()));
 }
 
 export function createDefaultMetadata(): Metadata {
@@ -68,10 +91,7 @@ export function createDefaultMetadata(): Metadata {
   return {
     metadataBase: new URL(siteConfig.url),
     applicationName: siteConfig.name,
-    title: {
-      default: siteConfig.name,
-      template: `%s | ${siteConfig.name}`,
-    },
+    title: "Medical Laboratory in Garki, Abuja | Inova Diagnostics",
     description: siteConfig.description,
     alternates: { canonical: getCanonicalUrl("/") },
     robots: defaultRobots,
@@ -93,5 +113,12 @@ export function createDefaultMetadata(): Metadata {
       icon: siteConfig.faviconPath ?? "/icon.svg",
       apple: siteConfig.appleIconPath,
     },
+    ...(validVerificationToken(process.env.NEXT_PUBLIC_GSC_TOKEN)
+      ? {
+          verification: {
+            google: process.env.NEXT_PUBLIC_GSC_TOKEN.trim(),
+          },
+        }
+      : {}),
   };
 }

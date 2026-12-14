@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
 import { AppointmentWizard } from "./appointment-wizard";
 import appointmentImage from "../inova-comps/family-consultation.png";
+import {
+  businessPhone,
+  businessPhoneDisplay,
+  businessWhatsAppUrl,
+} from "@/lib/seo/config";
 
 export function AppointmentExperience() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -63,6 +68,25 @@ export function AppointmentExperience() {
         <MessageCircle className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
       </button>
 
+      <div className="fixed bottom-5 left-4 z-[70] flex gap-2 lg:hidden">
+        <a
+          href={`tel:${businessPhone}`}
+          aria-label={`Call ${businessPhoneDisplay}`}
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-[#10234b] shadow-[0_8px_24px_rgba(2,8,23,0.2)] ring-1 ring-slate-200 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071b50]"
+        >
+          <Phone className="h-4 w-4" aria-hidden="true" />Call
+        </a>
+        <a
+          href={businessWhatsAppUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`WhatsApp ${businessPhoneDisplay}`}
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#dce0ff] px-4 text-xs font-semibold text-[#071b50] shadow-[0_8px_24px_rgba(2,8,23,0.2)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071b50]"
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp
+        </a>
+      </div>
+
       <dialog
         ref={dialogRef}
         aria-labelledby="appointment-dialog-title"
@@ -78,9 +102,8 @@ export function AppointmentExperience() {
         <div className="relative grid min-h-[min(620px,calc(100dvh-16px))] md:grid-cols-[0.94fr_1.06fr]">
           <div className="relative order-2 flex min-w-0 flex-col px-5 pb-5 pt-6 sm:px-9 sm:pb-7 sm:pt-8 md:order-1 md:px-10 md:py-9 lg:px-12">
             <div className="mb-8 flex items-center justify-between pr-11 md:mb-10">
-              <Link href="/" aria-label="Inova Labs home" className="flex items-center gap-2 text-[12px] font-semibold tracking-[-0.02em] text-[#101827]">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#14274e] text-[7px] font-bold text-[#14274e]">I</span>
-                INOVA LABS
+              <Link href="/" aria-label="Inova Diagnostics home" className="flex items-center">
+                <Image src="/inova-logo.svg" alt="Inova Diagnostics" width={151} height={51} className="h-auto w-[118px]" unoptimized />
               </Link>
               <span className="flex items-center gap-1.5 text-[10px] font-medium text-[#505967] sm:text-[11px]">
                 Appointment <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -115,8 +138,8 @@ export function AppointmentExperience() {
             <div className="absolute inset-x-5 bottom-4 text-white sm:inset-x-7 sm:bottom-6 md:inset-x-8 md:bottom-8 lg:inset-x-10 lg:bottom-10">
               <p className="text-[9px] font-semibold uppercase tracking-[1.8px] text-[#dce4ff] sm:text-[10px]">Diagnostic care, made easier</p>
               <h3 className="mt-1.5 max-w-[400px] text-[20px] font-semibold leading-tight tracking-[-0.035em] sm:text-[25px] md:text-[30px]">Let’s find the right care for you.</h3>
-              <p className="mt-2 hidden max-w-[360px] text-[12px] leading-[1.7] text-white/80 sm:block">Share a few details and our team will help arrange your visit at our Gwarinpa centre.</p>
-              <p className="mt-2 text-[10px] text-white/80 sm:mt-4 sm:text-[11px]">1 Petrosyn Drive · Gwarinpa, Abuja</p>
+              <p className="mt-2 hidden max-w-[360px] text-[12px] leading-[1.7] text-white/80 sm:block">Share a few details and our team will help arrange your visit at our Garki II centre.</p>
+              <p className="mt-2 text-[10px] text-white/80 sm:mt-4 sm:text-[11px]">No 29 Port Harcourt Crescent · Garki II, Abuja</p>
             </div>
           </div>
         </div>

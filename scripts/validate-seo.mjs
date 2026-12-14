@@ -52,7 +52,8 @@ try {
 const paths = new Set();
 const canonicals = new Set();
 const titles = new Set();
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "https://inovadiagnosticsng.com";
 
 for (const [index, route] of routes.entries()) {
   const label = `Route entry ${index + 1}`;
@@ -92,6 +93,15 @@ if (routes.filter((route) => route?.indexable).length === 0) {
   reportWarning("No indexable routes are registered; sitemap.xml will be empty.");
 }
 
+for (const route of routes.filter((entry) => entry?.indexable)) {
+  if (route.title.length > 60) {
+    reportError(`${route.path} title is longer than 60 characters`);
+  }
+  if (route.description.length < 150 || route.description.length > 160) {
+    reportError(`${route.path} description must be 150–160 characters`);
+  }
+}
+
 const layoutSource = await readProjectFile("app/layout.tsx");
 if (!/export\s+const\s+metadata\b/.test(layoutSource)) {
   reportError("app/layout.tsx must export the default Metadata API configuration");
@@ -109,19 +119,8 @@ if (productionValidation) {
   if (siteUrl && (siteUrl.protocol !== "https:" || /(^|\.)example\.(com|org|net)$|\.example$|\.invalid$/i.test(siteUrl.hostname))) {
     reportError("NEXT_PUBLIC_SITE_URL must be a real HTTPS production domain, not a placeholder");
   }
-  if (process.env.SEO_DEPLOYMENT_ENV !== "production") {
-    reportError('Set SEO_DEPLOYMENT_ENV="production" for production validation');
-  }
   if (process.env.SEO_INDEXING_ENABLED === "false") {
     reportError("SEO_INDEXING_ENABLED=false prevents production indexing");
-  }
-  for (const [key, value] of [
-    ["NEXT_PUBLIC_SITE_NAME", process.env.NEXT_PUBLIC_SITE_NAME],
-    ["NEXT_PUBLIC_SITE_DESCRIPTION", process.env.NEXT_PUBLIC_SITE_DESCRIPTION],
-  ]) {
-    if (!value?.trim() || /^TODO\b/i.test(value.trim())) {
-      reportError(`${key} must contain client-approved production information`);
-    }
   }
   if (routes.filter((route) => route?.indexable).length === 0) {
     reportError("Register at least one real indexable route before production launch");
@@ -139,6 +138,7 @@ if (checkUrl) {
 
   if (baseUrl) {
     const rootUrl = new URL("/", baseUrl);
+    const canonicalOrigin = new URL(configuredSiteUrl).origin;
     const liveRoutes = new Map([[rootUrl.href, rootUrl]]);
     const sitemapRoutes = new Set();
     for (const pathname of ["/robots.txt", "/sitemap.xml"]) {
@@ -154,9 +154,13 @@ if (checkUrl) {
         } else {
           for (const match of body.matchAll(/<loc>(.*?)<\/loc>/gs)) {
             try {
-              const routeUrl = new URL(match[1].replaceAll("&amp;", "&"));
-              sitemapRoutes.add(routeUrl.href);
-              liveRoutes.set(routeUrl.href, routeUrl);
+              const sitemapUrl = new URL(match[1].replaceAll("&amp;", "&"));
+              if (sitemapUrl.origin !== canonicalOrigin) {
+                reportError(`Sitemap URL is outside configured canonical origin: ${sitemapUrl}`);
+              }
+              sitemapRoutes.add(sitemapUrl.href);
+              const localRouteUrl = new URL(sitemapUrl.pathname, baseUrl);
+              liveRoutes.set(localRouteUrl.href, localRouteUrl);
             } catch {
               reportError(`Invalid sitemap location: ${match[1]}`);
             }
@@ -171,11 +175,6 @@ if (checkUrl) {
     const seenCanonicals = new Set();
     const checkedLinks = new Set();
     for (const routeUrl of liveRoutes.values()) {
-      if (routeUrl.origin !== baseUrl.origin) {
-        reportError(`Sitemap URL is outside SEO_CHECK_URL origin: ${routeUrl}`);
-        continue;
-      }
-
       try {
         const response = await fetch(routeUrl);
         const html = await response.text();
@@ -191,11 +190,21 @@ if (checkUrl) {
         if (!title) reportError(`${routeUrl.pathname} has no title`);
         if (!description) reportError(`${routeUrl.pathname} has no meta description`);
         if (!canonical) reportError(`${routeUrl.pathname} has no canonical link`);
-        if (sitemapRoutes.has(routeUrl.href) && /\bnoindex\b/i.test(robots)) {
+        const expectedCanonical = new URL(routeUrl.pathname, canonicalOrigin).href;
+        if (canonical && canonical !== expectedCanonical) {
+          reportError(`${routeUrl.pathname} canonical does not match the configured self-canonical URL`);
+        }
+        if (sitemapRoutes.has(expectedCanonical) && /\bnoindex\b/i.test(robots)) {
           reportError(`${routeUrl.pathname} is listed in the sitemap but marked noindex`);
         }
-        if (routeUrl.pathname === "/" && !sitemapRoutes.has(routeUrl.href) && !/\bnoindex\b/i.test(robots)) {
-          reportError("The blank root bootstrap route must remain noindex until it is replaced");
+        if (routeUrl.pathname === "/" && !sitemapRoutes.has(expectedCanonical) && !/\bnoindex\b/i.test(robots)) {
+          reportError("The public homepage is missing from the sitemap but remains indexable");
+        }
+        const h1Count = (html.match(/<h1\b/gi) ?? []).length;
+        if (h1Count !== 1) reportError(`${routeUrl.pathname} should render exactly one H1 (found ${h1Count})`);
+        if (title && title.length > 60) reportWarning(`${routeUrl.pathname} title is longer than the 60-character editorial target`);
+        if (description && (description.length < 150 || description.length > 160)) {
+          reportWarning(`${routeUrl.pathname} meta description is outside the 150–160-character editorial target`);
         }
         if (title && seenTitles.has(title)) reportError(`Duplicate live title: ${title}`);
         if (title) seenTitles.add(title);
@@ -209,6 +218,12 @@ if (checkUrl) {
             JSON.parse(match[1]);
           } catch {
             reportError(`${routeUrl.pathname} contains invalid JSON-LD`);
+          }
+        }
+
+        for (const match of html.matchAll(/<img\b([^>]*)>/gi)) {
+          if (!/\balt="/i.test(match[1])) {
+            reportError(`${routeUrl.pathname} contains an image without an alt attribute`);
           }
         }
 

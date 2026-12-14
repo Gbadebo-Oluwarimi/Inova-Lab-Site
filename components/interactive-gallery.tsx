@@ -14,65 +14,65 @@ const galleryItems = [
   {
     id: 1,
     image: advancedTestingImage,
-    title: "Advanced Laboratory Testing",
+    title: "Ask about a laboratory test",
     description:
-      "Modern diagnostic technology supporting accurate healthcare decisions.",
+      "Contact Inova to confirm whether the test you need is currently available.",
     href: "/services",
     alt: "Clinician performing an ultrasound examination",
   },
   {
     id: 2,
     image: specialistImage,
-    title: "Expert Medical Team",
-    description: "Professional expertise you can trust.",
+    title: "Find our Garki II address",
+    description: "See the supplied address and map for Inova Diagnostics in Abuja.",
     href: "/about/our-team",
     alt: "Medical specialist reviewing a diagnostic image",
   },
   {
     id: 3,
     image: patientCareImage,
-    title: "Patient-centred Care",
-    description: "Healthcare professionals dedicated to your wellbeing.",
+    title: "Plan a visit",
+    description: "Ask about availability, current price and preparation before travelling.",
     href: "/about",
     alt: "Doctor speaking with a patient during a consultation",
   },
   {
     id: 4,
     image: laboratoryImage,
-    title: "Laboratory Expertise",
-    description: "Committed to reliable and accurate healthcare.",
-    href: "/departments",
+    title: "Contact Inova Diagnostics",
+    description: "Call or WhatsApp with the name of the test you need to confirm.",
+    href: "/services",
     alt: "Laboratory scientist examining a sample through a microscope",
   },
   {
     id: 5,
     image: "/images/gallery-cardio.avif",
-    title: "Collaborative Care",
-    description: "Specialists working together to support better outcomes.",
+    title: "Patient information",
+    description: "Find contact and appointment details for Inova Diagnostics.",
     href: "/services",
     alt: "Medical professionals collaborating on patient care",
   },
   {
     id: 6,
     image: "/images/gallery-consultation.avif",
-    title: "Diagnostic Consultation",
-    description: "Clear explanations to help guide informed decisions.",
+    title: "Ask about a service",
+    description: "The current official test catalogue needs confirmation.",
     href: "/services/diagnostics",
     alt: "Care team discussing diagnostic results with a patient",
   },
   {
     id: 7,
     image: "/images/gallery-surgery.avif",
-    title: "Your Health Comes First",
-    description: "A welcoming experience built around patient needs.",
+    title: "Visit information",
+    description: "Contact Inova to confirm a visit before setting out.",
     href: "/patient-care",
     alt: "Doctor consulting with a patient",
   },
   {
     id: 8,
     image: "/images/medical-team.avif",
-    title: "Quality in Every Detail",
-    description: "Advanced clinical teams focused on dependable care.",
+    title: "Service information",
+    description: "Ask about availability, preparation, price and result timing.",
     href: "/about/quality",
     alt: "Surgical team working together in a clinical environment",
   },
@@ -162,7 +162,7 @@ export default function InteractiveGallery() {
                   }`}
                 >
                   <p className="mb-2 text-[9px] font-semibold uppercase tracking-[2px] text-[#dce2ff]">
-                    INOVA MEDICAL
+                    INOVA DIAGNOSTICS
                   </p>
                   <h3 className="max-w-[260px] text-[19px] font-semibold leading-tight text-white lg:text-[24px]">
                     {item.title}
@@ -213,7 +213,7 @@ export default function InteractiveGallery() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07152e]/90 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="mb-2 text-[9px] font-semibold uppercase tracking-[1.8px] text-[#dce2ff]">INOVA MEDICAL · 0{item.id}</p>
+                <p className="mb-2 text-[9px] font-semibold uppercase tracking-[1.8px] text-[#dce2ff]">INOVA DIAGNOSTICS · 0{item.id}</p>
                 <h3 className="max-w-[290px] text-[21px] font-semibold leading-tight text-white">
                   {item.title}
                 </h3>
@@ -238,10 +238,8 @@ export default function InteractiveGallery() {
         <div className="mt-10 flex flex-col items-start justify-between gap-6 sm:mt-12 md:flex-row md:items-center">
           <div className="max-w-[570px]">
             <p className="text-[13px] leading-[1.8] text-[#343d4b]">
-              At Inova, we bring together medical expertise, advanced
-              diagnostic technology and a commitment to patient care. Every
-              test, every result and every interaction is guided by our
-              dedication to better healthcare.
+              Use this guide to find the Garki II location and ask Inova to
+              confirm the exact test and arrangements you need.
             </p>
             <Link
               href="/about"

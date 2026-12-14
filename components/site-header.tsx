@@ -11,7 +11,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Atom,
-  BookOpen,
   Check,
   Circle,
   CircleHelp,
@@ -21,7 +20,6 @@ import {
   Heart,
   Mail,
   MapPin,
-  Pencil,
   Plus,
   Search,
   Sparkles,
@@ -37,9 +35,8 @@ import { AppointmentButton } from "@/components/appointment-button";
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Our Services", href: "/services" },
-  { name: "Departments", href: "/departments" },
+  { name: "Patient Guides", href: "/blog" },
   { name: "CheckLab", href: "/checklab" },
-  { name: "Blog", href: "/blog" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -75,21 +72,21 @@ const menuData: Record<string, MenuData> = {
       {
         title: "Welcome to Inova",
         description:
-          "Discover trusted medical laboratory and diagnostic services.",
+          "Find Inova Diagnostics’ address and contact details in Abuja.",
         href: "/",
         icon: "✚",
       },
       {
         title: "Why Choose Inova",
         description:
-          "Learn about our commitment to quality and accuracy.",
+          "Read the available company and accreditation information.",
         href: "/about",
         icon: "✦",
       },
       {
         title: "Our Commitment",
         description:
-          "Better diagnostics and patient-centred healthcare.",
+          "Confirm a test and plan an enquiry before travelling.",
         href: "/about/quality",
         icon: "✓",
       },
@@ -119,14 +116,14 @@ const menuData: Record<string, MenuData> = {
       {
         title: "Laboratory Testing",
         description:
-          "Reliable laboratory investigations and accurate results.",
+          "Ask Inova to confirm whether a test is currently available.",
         href: "/services/laboratory-testing",
         icon: "⌕",
       },
       {
         title: "Diagnostic Services",
         description:
-          "Modern diagnostic solutions for better health decisions.",
+          "Contact Inova Diagnostics about a specific investigation.",
         href: "/services/diagnostics",
         icon: "✚",
       },
@@ -140,22 +137,22 @@ const menuData: Record<string, MenuData> = {
     ],
     groups: [
       {
-        heading: "POPULAR SERVICES",
+        heading: "TEST AVAILABILITY ENQUIRIES",
         links: [
           {
-            title: "Full Blood Count",
+            title: "Ask about a Full Blood Count",
             href: "/services/full-blood-count",
           },
           {
-            title: "Malaria Test",
+            title: "Ask about a Malaria Test",
             href: "/services/malaria-test",
           },
           {
-            title: "Hormonal Tests",
+            title: "Ask about Hormone Tests",
             href: "/services/hormonal-tests",
           },
           {
-            title: "Urinalysis",
+            title: "Ask about Urinalysis",
             href: "/services/urinalysis",
           },
         ],
@@ -165,67 +162,8 @@ const menuData: Record<string, MenuData> = {
         links: [
           { title: "Book a Test", href: "/appointment" },
           {
-            title: "Home Sample Collection",
+            title: "Ask about Home Sample Collection",
             href: "/services/home-collection",
-          },
-        ],
-      },
-    ],
-  },
-
-  Departments: {
-    featured: [
-      {
-        title: "Haematology",
-        description:
-          "Laboratory investigations involving blood and blood disorders.",
-        href: "/departments/haematology",
-        icon: "◉",
-      },
-      {
-        title: "Microbiology",
-        description:
-          "Identification and investigation of microorganisms.",
-        href: "/departments/microbiology",
-        icon: "⌬",
-      },
-      {
-        title: "Chemical Pathology",
-        description:
-          "Advanced biochemical testing and laboratory analysis.",
-        href: "/departments/chemical-pathology",
-        icon: "⚗",
-      },
-    ],
-    groups: [
-      {
-        heading: "LABORATORY DEPARTMENTS",
-        links: [
-          {
-            title: "Histopathology",
-            href: "/departments/histopathology",
-          },
-          {
-            title: "Immunology",
-            href: "/departments/immunology",
-          },
-          {
-            title: "Serology",
-            href: "/departments/serology",
-          },
-          {
-            title: "Parasitology",
-            href: "/departments/parasitology",
-          },
-        ],
-      },
-      {
-        heading: "MORE INFORMATION",
-        links: [
-          { title: "All Departments", href: "/departments" },
-          {
-            title: "Our Laboratory",
-            href: "/about/our-laboratory",
           },
         ],
       },
@@ -274,75 +212,26 @@ const menuData: Record<string, MenuData> = {
     ],
   },
 
-  Blog: {
-    featured: [
-      {
-        title: "Health Articles",
-        description:
-          "Explore useful health and diagnostic information.",
-        href: "/blog",
-        icon: "✎",
-      },
-      {
-        title: "Health Education",
-        description:
-          "Understand common medical tests and their importance.",
-        href: "/blog/category/health-education",
-        icon: "▤",
-      },
-      {
-        title: "Latest Updates",
-        description:
-          "Stay informed about Inova and our healthcare services.",
-        href: "/blog",
-        icon: "↗",
-      },
-    ],
-    groups: [
-      {
-        heading: "EXPLORE ARTICLES",
-        links: [
-          { title: "All Articles", href: "/blog" },
-          {
-            title: "Laboratory Tests",
-            href: "/blog/category/laboratory-tests",
-          },
-          {
-            title: "Health Tips",
-            href: "/blog/category/health-tips",
-          },
-        ],
-      },
-      {
-        heading: "STAY INFORMED",
-        links: [
-          { title: "About Inova", href: "/about" },
-          { title: "Contact Us", href: "/contact" },
-        ],
-      },
-    ],
-  },
-
   "Contact Us": {
     featured: [
       {
         title: "Get in Touch",
         description:
-          "Speak with our team about your healthcare needs.",
+          "Call or WhatsApp to confirm a test and plan a visit.",
         href: "/contact",
         icon: "✉",
       },
       {
         title: "Visit Our Centre",
         description:
-          "Find our diagnostic centre in Gwarinpa, Abuja.",
+          "Find our diagnostic centre in Garki II, Abuja.",
         href: "/contact#location",
         icon: "⌖",
       },
       {
         title: "Book an Appointment",
         description:
-          "Schedule your laboratory test or diagnostic visit.",
+          "Send an enquiry and confirm details with Inova.",
         href: "/appointment",
         icon: "→",
       },
@@ -355,7 +244,7 @@ const menuData: Record<string, MenuData> = {
           { title: "Send an Enquiry", href: "/contact" },
           {
             title: "Email Us",
-            href: "mailto:info@inovamedlab.com",
+            href: "mailto:info@inovadiagnosticsng.com",
           },
         ],
       },
@@ -367,6 +256,39 @@ const menuData: Record<string, MenuData> = {
             href: "/appointment",
           },
           { title: "CheckLab", href: "/checklab" },
+        ],
+      },
+    ],
+  },
+  "Patient Guides": {
+    featured: [
+      {
+        title: "Patient guides",
+        description: "Read practical questions to ask before a laboratory visit.",
+        href: "/blog",
+        icon: "?",
+      },
+      {
+        title: "Test preparation",
+        description: "General guidance marked for clinical review.",
+        href: "/blog/fasting-blood-test-preparation",
+        icon: "⚗",
+      },
+      {
+        title: "Find our location",
+        description: "See the supplied Garki II, Abuja address and map.",
+        href: "/locations/garki-abuja",
+        icon: "⌖",
+      },
+    ],
+    groups: [
+      {
+        heading: "READ THE GUIDES",
+        links: [
+          { title: "Malaria test cost questions", href: "/blog/malaria-test-cost-nigeria" },
+          { title: "Preparing for a full blood count", href: "/blog/how-to-prepare-full-blood-count-test" },
+          { title: "HIV test information", href: "/blog/where-to-get-hiv-test-abuja" },
+          { title: "Home sample collection questions", href: "/blog/home-sample-collection-abuja" },
         ],
       },
     ],
@@ -384,8 +306,6 @@ const menuIconMap: Record<string, LucideIcon> = {
   "⚗": FlaskConical,
   "◎": Circle,
   "?": CircleHelp,
-  "✎": Pencil,
-  "▤": BookOpen,
   "↗": ArrowUpRight,
   "✉": Mail,
   "⌖": MapPin,
@@ -401,11 +321,11 @@ function InovaLogo() {
     <Link
       href="/"
       className="flex shrink-0 items-center gap-2"
-      aria-label="Inova home"
+      aria-label="Inova Diagnostics home"
     >
       <Image
         src="/inova-logo.svg"
-        alt="Inova"
+        alt="Inova Diagnostics"
         width={151}
         height={51}
         priority
@@ -653,7 +573,7 @@ export function SiteHeader() {
             <div className="rounded-lg bg-[#07152e] px-2 py-1.5">
               <Image
                 src="/inova-logo.svg"
-                alt="Inova"
+                alt="Inova Diagnostics"
                 width={151}
                 height={51}
                 unoptimized

@@ -16,37 +16,37 @@ const businessSlides = [
   {
     image: businessPhoto,
     alt: "Laboratory scientist examining a sample through a microscope",
-    title: "Careful work at every stage.",
+    title: "Ask about a laboratory test.",
     description:
-      "Our laboratory team uses modern diagnostic tools and careful processes to deliver dependable answers that support the next step in each patient’s care.",
+      "The test list was not supplied for this website. Contact Inova to confirm whether the investigation you need is available.",
   },
   {
     image: teamPhoto,
-    alt: "Inova clinical team working together",
-    title: "Specialists working together.",
+    alt: "Illustrative photograph of healthcare professionals",
+    title: "Find the Garki II location.",
     description:
-      "Our clinicians and laboratory professionals share knowledge across each case, helping connect patients with thoughtful guidance and clear results.",
+      "Inova Diagnostics is at No 29 Port Harcourt Crescent, Off Gimbiya Street, Opposite FIRS, Garki II Abuja.",
   },
   {
     image: consultationPhoto,
     alt: "Doctor speaking with a patient during a consultation",
-    title: "A more personal experience.",
+    title: "Plan your visit.",
     description:
-      "From the first conversation to follow-up, we take time to listen, explain what comes next, and help each person feel supported throughout their visit.",
+      "Call or WhatsApp to confirm availability, current price, preparation and expected result time before travelling.",
   },
   {
     image: ultrasoundPhoto,
     alt: "Clinician performing an ultrasound examination",
-    title: "Clear insight for better decisions.",
+    title: "Confirm the service first.",
     description:
-      "Diagnostic imaging and laboratory services work together to give patients and clinicians useful information for informed healthcare decisions.",
+      "The current list of tests and services needs confirmation by Inova Diagnostics.",
   },
   {
     image: specialistPhoto,
     alt: "Medical specialists discussing a patient’s care",
-    title: "Expertise with compassion.",
+    title: "Contact Inova Diagnostics.",
     description:
-      "Our care teams combine professional expertise with respectful, patient-centred service at every stage of the diagnostic journey.",
+      "Use the published phone, WhatsApp or email details to ask practical questions about your request.",
   },
 ];
 
@@ -144,10 +144,10 @@ export function BusinessSolutions() {
               data-text-reveal
               className="text-[28px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#202637] sm:text-[38px]"
             >
-              Diagnostic care that helps you make confident decisions.
+              Laboratory enquiries and visit information.
             </h2>
             <p data-text-reveal className="mt-4 max-w-[600px] text-[13px] leading-[1.75] text-[#626a78] sm:text-[14px]">
-              From routine testing to specialist investigations, our experienced team combines trusted laboratory practice with clear communication for patients and clinicians.
+              Contact Inova Diagnostics in Garki II to confirm availability, current price, preparation and result timing before travelling.
             </p>
           </div>
 
@@ -167,7 +167,7 @@ export function BusinessSolutions() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#050b13]/70 via-[#050b13]/10 to-transparent" />
             <div className="absolute bottom-0 left-0 max-w-[520px] p-6 sm:p-8">
               <p data-text-reveal data-slide-reveal className="mb-2 text-[9px] font-semibold uppercase tracking-[1.8px] text-[#dce2ff]">
-                Inova Medical · 0{activeSlide + 1}
+                Inova Diagnostics · 0{activeSlide + 1}
               </p>
               <h3 data-text-reveal data-slide-reveal className="max-w-[440px] text-[23px] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-[30px]">
                 {slide.title}

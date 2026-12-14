@@ -1,8 +1,49 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 export function FooterWordmark() {
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    const context = gsap.context(() => {
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        if (!wordmarkRef.current) return;
+
+        gsap.fromTo(
+          wordmarkRef.current,
+          { autoAlpha: 0.18, filter: "blur(6px)", y: 16 },
+          {
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wordmarkRef.current,
+              start: "top 92%",
+              end: "top 62%",
+              scrub: 0.65,
+            },
+          },
+        );
+      });
+    }, wordmarkRef);
+
+    return () => {
+      context.revert();
+      media.revert();
+    };
+  }, []);
+
   return (
     <div
+      ref={wordmarkRef}
       role="img"
-      aria-label="Inova Labs Diagnostic"
+      aria-label="Inova Diagnostics"
       className="flex w-full min-w-0 items-center gap-2.5 sm:gap-5"
     >
       <svg viewBox="0 0 52 52" className="h-8 w-8 shrink-0 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
@@ -27,7 +68,7 @@ export function FooterWordmark() {
           fontWeight="600"
           letterSpacing="-5"
         >
-          INOVA DIAGNOSTIC LAB
+          INOVA DIAGNOSTICS
         </text>
       </svg>
     </div>

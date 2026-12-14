@@ -1,9 +1,50 @@
 [
-	{
-		"path": "/",
-		"canonical": "/",
-		"title": "Medical Laboratory & Diagnostics in Nigeria",
-		"description": "Your trusted medical laboratory and diagnostic centre in Nigeria. Book an appointment with Inova.",
-		"indexable": true
-	}
+  {
+    "path": "/",
+    "canonical": "/",
+    "title": "Medical Laboratory in Garki, Abuja | Inova Diagnostics",
+    "description": "Find Inova Diagnostics at No 29 Port Harcourt Crescent, Garki II, Abuja. Call or WhatsApp to confirm test availability, preparation and current pricing.",
+    "indexable": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/contact",
+    "canonical": "/contact",
+    "title": "Contact Inova Diagnostics in Garki, Abuja",
+    "description": "Visit Inova Diagnostics at Port Harcourt Crescent, Garki II, Abuja. Call or WhatsApp 0903 526 1055 to confirm a test, price, preparation and visit details.",
+    "indexable": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/locations/garki-abuja",
+    "canonical": "/locations/garki-abuja",
+    "title": "Inova Diagnostics Location in Garki II, Abuja",
+    "description": "Find Inova Diagnostics opposite FIRS on Port Harcourt Crescent, Garki II, Abuja. View map and hours, then call or WhatsApp to confirm your test before visiting.",
+    "indexable": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/faq",
+    "canonical": "/faq",
+    "title": "Laboratory FAQs in Garki, Abuja | Inova Diagnostics",
+    "description": "Read answers about Inova Diagnostics' Garki II address, 24-hour opening, test availability, pricing, preparation and appointments. Call or WhatsApp for help.",
+    "indexable": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/appointment",
+    "canonical": "/appointment",
+    "title": "Book a Laboratory Appointment in Abuja | Inova",
+    "description": "Ask Inova about an appointment in Garki II, Abuja. Confirm test availability, price, preparation and result timing before travelling to the laboratory.",
+    "indexable": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/patient-care",
+    "canonical": "/patient-care",
+    "title": "Patient Information in Garki, Abuja | Inova Diagnostics",
+    "description": "Find Inova Diagnostics in Garki II, Abuja. Call or WhatsApp 0903 526 1055 and confirm a test's availability, price, preparation and timing before visiting.",
+    "indexable": true,
+    "lastModified": "2026-12-14"
+  }
 ]

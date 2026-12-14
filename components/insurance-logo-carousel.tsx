@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
-import cerbaLancetLogo from "../inova-comps/cerba-lancet.png";
 import relianceHealthLogo from "../inova-comps/header_reliance-health_mono-dark-1.svg";
 
 type InsurerLogo = {
@@ -30,7 +29,6 @@ const insurers: InsurerLogo[] = [
     width: 126,
     height: 40,
   },
-  { type: "image", name: "Cerba Lancet", src: cerbaLancetLogo, width: 86, height: 54 },
   { type: "henner", name: "Henner" },
   {
     type: "image",

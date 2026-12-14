@@ -6,18 +6,18 @@ import { AppointmentButton } from "@/components/appointment-button";
 
 const heroSlides = [
  {
-  heading: "Accurate Diagnosis. Better",
-  secondLine: "Health. Better Results.",
-  emphasis: "A Healthier Tomorrow Begins.",
+  heading: "Trusted Diagnostics.",
+  secondLine: "Confident Decisions.",
+  emphasis: "Care You Can Count On.",
   description:
-    "Your trusted medical laboratory and diagnostic centre in Nigeria.",
+    "Visit us at No 29 Port Harcourt Crescent, Garki II, Abuja. Contact us to confirm test availability and preparation.",
 },
   {
-    heading: "Trusted Diagnostics.",
-    secondLine: "Confident Decisions.",
-    emphasis: "Care You Can Count On.",
+    heading: "Accurate Diagnosis.",
+    secondLine: "Better Health. Better Results.",
+    emphasis: "A Healthier Tomorrow Begins.",
     description:
-      "Clear answers from certified specialists, with your health in focus.",
+      "Call or WhatsApp us to ask about a test, current pricing, and how to plan your visit.",
   },
 ];
 
@@ -155,7 +155,7 @@ export function HomeHero() {
         style={{ opacity: 1 }}
         muted
         playsInline
-        preload="auto"
+        preload="none"
         poster="/images/medical-team.avif"
       >
         <source src="/videos/lab-analyzers.mp4" type="video/mp4" />
@@ -169,7 +169,7 @@ export function HomeHero() {
         style={{ opacity: 0 }}
         muted
         playsInline
-        preload="auto"
+        preload="none"
         poster="/images/medical-team.avif"
       >
         <source src="/videos/lab-scientist.mp4" type="video/mp4" />
@@ -179,9 +179,6 @@ export function HomeHero() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-36 sm:px-10 sm:pt-40 md:px-12 md:pb-20 md:pt-44 lg:px-[7%]">
         <div className="mx-auto max-w-[900px] text-center md:mx-0 md:text-left">
-          <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#cbd5ff] sm:text-xs">
-            Trusted diagnostics Center in Nigeria 
-          </p>
           <div
             ref={copyRef}
             aria-live="polite"
@@ -192,7 +189,7 @@ export function HomeHero() {
               {slide.heading}
               <br className="hidden sm:block" />
               {slide.secondLine} {" "}
-              <span className="font-light italic">{slide.emphasis}</span>
+              {slide.emphasis ? <span className="font-light italic">{slide.emphasis}</span> : null}
             </h1>
             <p className="mx-auto mt-5 max-w-[580px] text-[14px] leading-relaxed text-white/90 sm:mt-7 sm:text-[19px] md:mx-0 md:text-[16px]">
               {slide.description}
@@ -202,7 +199,7 @@ export function HomeHero() {
             <AppointmentButton mobileCompact />
           </div>
           <p className="mt-5 text-[11px] font-medium text-white/75 sm:mt-8 sm:text-[13px] md:text-xs">
-            Tests and medical reports by certified specialists.
+            Open 24 hours, every day · Calls and WhatsApp: 0903 526 1055
           </p>
         </div>
       </div>
