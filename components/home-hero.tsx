@@ -204,10 +204,6 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="absolute bottom-10 right-[7%] hidden h-12 w-12 bg-white md:block"
-      />
     </section>
   );
 }

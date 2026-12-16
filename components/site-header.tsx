@@ -378,55 +378,27 @@ function MegaDropdown({
       
         <h2 className="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-[#09233d]">{title}</h2>
       </div>
-      <div className="grid grid-cols-[1.35fr_0.9fr]">
-
-      {/* LEFT COLUMN */}
-      <div className="space-y-2 p-5 lg:p-6">
+      <div className="p-4 sm:p-5 lg:p-6">
+      <div className="grid gap-2 sm:grid-cols-3">
         {data.featured.map((item) => (
           <Link
             key={item.title}
             href={item.href}
             onClick={close}
-            className="group flex items-start gap-4 rounded-xl border border-transparent p-3 transition-colors hover:border-[#dcecf5] hover:bg-[#f4faff] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168bc0]"
+            className="group flex min-w-0 items-start gap-3 rounded-xl border border-transparent p-3 transition-colors hover:border-[#dcecf5] hover:bg-[#f4faff] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168bc0]"
           >
-            <DropdownIcon icon={item.icon} />
+            <DropdownIcon icon={item.icon} compact />
 
             <div className="min-w-0 flex-1 pt-0.5">
-              <h3 className="text-[15px] font-semibold text-[#071b35] transition-colors group-hover:text-[#0879aa]">
+              <h3 className="text-[14px] font-semibold text-[#071b35] transition-colors group-hover:text-[#0879aa]">
                 {item.title}
               </h3>
 
-              <p className="mt-1 max-w-[300px] text-[13px] leading-[1.55] text-[#526174]">
+              <p className="mt-1 text-[12px] leading-[1.5] text-[#526174]">
                 {item.description}
               </p>
             </div>
-            <ArrowUpRight className="mt-1 h-4 w-4 text-[#92a5b5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0879aa]" aria-hidden="true" />
           </Link>
-        ))}
-      </div>
-
-      {/* RIGHT COLUMN */}
-      <div className="space-y-6 border-l border-[#e7edf2] bg-[#f7fafc] p-5 lg:p-6">
-        {data.groups.map((group) => (
-          <div key={group.heading}>
-            <p className="mb-2 px-3 text-[10px] font-bold tracking-[1.2px] text-[#60758a]">
-              {group.heading}
-            </p>
-
-            <div className="space-y-1">
-              {group.links.map((link) => (
-                <Link
-                  key={link.title}
-                  href={link.href}
-                  onClick={close}
-                  className="group flex min-h-10 items-center justify-between gap-3 rounded-lg px-3 text-[13px] font-semibold text-[#102b46] transition-colors hover:bg-white hover:text-[#0879aa] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-[#168bc0]"
-                >
-                  {link.title}
-                  <ArrowUpRight className="h-4 w-4 text-[#92a5b5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0879aa]" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
         ))}
       </div>
       </div>
