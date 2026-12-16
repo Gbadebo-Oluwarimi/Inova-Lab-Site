@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, ChevronDown, Mail } from "lucide-react";
 import Link from "next/link";
+import { businessEmail } from "@/lib/seo/config";
 
 const services = [
   "Laboratory investigation (availability to confirm)",
@@ -22,15 +23,25 @@ export function AppointmentWizard() {
     const service = String(formData.get("service") ?? "");
     const email = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
+    const additionalDetails = String(formData.get("additionalDetails") ?? "").trim();
     const body = [
-      `Name: ${firstName} ${lastName}`.trim(),
-      `Service: ${service}`,
-      `Phone: ${phone || "Not provided"}`,
+      "APPOINTMENT / ENQUIRY REQUEST",
+      "============================",
+      "",
+      "CONTACT DETAILS",
+      `Name: ${firstName} ${lastName}`,
       `Email: ${email}`,
+      `Phone: ${phone || "Not provided"}`,
+      "",
+      "REQUEST DETAILS",
+      `Enquiry type: ${service}`,
+      "",
+      "ADDITIONAL INFORMATION",
+      additionalDetails || "None provided",
     ].join("\n");
 
     setEmailHref(
-      `mailto:info@inovadiagnosticsng.com?subject=${encodeURIComponent("Appointment enquiry")}&body=${encodeURIComponent(body)}`,
+      `mailto:${businessEmail}?subject=${encodeURIComponent(`Appointment enquiry: ${service}`)}&body=${encodeURIComponent(body)}`,
     );
   };
 
@@ -82,6 +93,9 @@ export function AppointmentWizard() {
           </label>
           <label className="col-span-2 block text-[13px] font-semibold text-[#303b4d] sm:text-sm">Phone number <span className="font-normal text-[#8a93a1]">(optional)</span>
             <input name="phone" type="tel" autoComplete="tel" placeholder="+234" className="mt-2 h-[52px] w-full rounded-lg border border-[#d5dbe5] bg-[#fbfcfe] px-3.5 text-sm font-normal text-[#111827] outline-none transition-colors placeholder:text-[#9aa2af] focus:border-[#14274e] focus:bg-white focus:ring-4 focus:ring-[#14274e]/[0.08]" />
+          </label>
+          <label className="col-span-2 block text-[13px] font-semibold text-[#303b4d] sm:text-sm">Additional information <span className="font-normal text-[#8a93a1]">(optional)</span>
+            <textarea name="additionalDetails" rows={4} maxLength={2000} placeholder="Share any details that will help us respond to your enquiry." className="mt-2 w-full resize-y rounded-lg border border-[#d5dbe5] bg-[#fbfcfe] px-3.5 py-3 text-sm font-normal text-[#111827] outline-none transition-colors placeholder:text-[#9aa2af] focus:border-[#14274e] focus:bg-white focus:ring-4 focus:ring-[#14274e]/[0.08]" />
           </label>
         </div>
 
